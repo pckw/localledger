@@ -125,6 +125,15 @@ select {
   font-weight: 600;
 }
 
+.shell__header nav button.nav-count {
+  align-self: center;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+}
+
 .account {
   margin: 0 0 0 auto;
   color: var(--muted);
@@ -453,6 +462,33 @@ button.link {
   margin: 0;
   border: none;
   border-radius: 0;
+}
+
+/* Confirms an assignment; at the lower edge of the window, but never over the end of the page. */
+.toast {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+
+.toast button {
+  padding: 0.2rem 0.7rem;
+}
+
+button.toast__close {
+  border-color: transparent;
 }
 
 /* Result of an action on a long list: visible without scrolling back up. */

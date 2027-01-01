@@ -4,8 +4,11 @@ from sqlalchemy import select
 from localledger.api.deps import SessionDep
 from localledger.api.schemas.common import CountResponse
 from localledger.api.schemas.rules import (
+    AppliedRuleOut,
     ConditionModel,
+    PreviousCategoryModel,
     ReorderIn,
+    RevertRuleIn,
     RuleIn,
     RuleOut,
     RuleSuggestionOut,
@@ -55,6 +58,29 @@ def create_rule(body: RuleIn, session: SessionDep) -> RuleOut:
     rule = svc.create_rule(session, _draft(body))
     session.commit()
     return RuleOut.model_validate(rule)
+
+
+@router.post("/create-and-apply", status_code=status.HTTP_201_CREATED)
+def create_and_apply_rule(body: RuleIn, session: SessionDep) -> AppliedRuleOut:
+    """Create a rule and apply all rules; the answer contains what is needed to undo it."""
+    applied = svc.create_and_apply_rule(session, _draft(body))
+    session.commit()
+    return AppliedRuleOut(
+        rule=RuleOut.model_validate(applied.rule),
+        previous=[PreviousCategoryModel.model_validate(p) for p in applied.previous],
+    )
+
+
+@router.post("/{rule_id}/revert")
+def revert_rule(rule_id: int, body: RevertRuleIn, session: SessionDep) -> CountResponse:
+    """Undo ``create-and-apply``: delete the rule and restore the former categories."""
+    count = svc.revert_rule(
+        session,
+        rule_id,
+        [svc.PreviousCategory(p.transaction_id, p.category_id, p.rule_id) for p in body.previous],
+    )
+    session.commit()
+    return CountResponse(count=count)
 
 
 @router.patch("/{rule_id}")

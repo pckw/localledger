@@ -367,6 +367,7 @@ The **"manuell"** (manual) mark can be removed in the transaction list. The cate
   - Counterparty contains "netflix" and direction = expense → Abos & Streaming (subscriptions & streaming)
   - Booking text = "Dauerauftragsgutschrift" and counterparty = "Rüdiger Schaaf" → Erstattungen (refunds)
 - **"Create rule from transaction"**: when categorizing manually in the transaction list, the app offers to suggest a rule based on the counterparty; the preview shows how many other transactions it would match.
+- **Guided categorization**: the navigation shows how many transactions have no category and leads to them, grouped by counterparty. Choosing a category for a group creates a rule "counterparty equals ..." and applies it. After assigning a single transaction by hand, the app offers the same for its counterparty (with the direction as a second condition), unless a rule had categorized it. Both can be undone: the rule is deleted again and the transactions it still categorizes get their former category back.
 - **Reapply rules**: to all transactions not categorized manually (e.g. after creating a rule). Result: "N transactions recategorized".
 - **Delete rule**: the transactions it categorized keep their category and still count as automatically categorized (`category_source = kept`). If another rule matches when the rules are applied, it takes over the transaction. Otherwise the category stays.
 - The rule engine is in `domain/` as a pure function `(transaction, rules) → match`, so that it can be tested without a database.

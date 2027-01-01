@@ -239,3 +239,49 @@ def test_suggest_rule_from_transaction(session: Session, imported: int) -> None:
     netflix = tx(session, "Max Mustermann")
     with pytest.raises(CategorizationError):
         svc.suggest_rule_from_transaction(session, netflix.id)  # no category yet
+
+
+def test_new_rule_can_be_reverted_exactly(session: Session, imported: int) -> None:
+    rewe = tx(session, "REWE Markt GmbH")
+    cafe, other_cafe = session.scalars(
+        select(Transaction).where(Transaction.counterparty == "Café Muster")
+    ).all()
+    arena = tx(session, "BESUCH ACTION ARENA")
+    drogerie = category_id(session, "Drogerie")
+    # Before: kept, by another rule (lower priority) and uncategorized.
+    svc.set_manual_category(session, [rewe.id], drogerie)
+    svc.reset_to_automatic(session, [rewe.id])
+    cafe_rule = svc.create_rule(
+        session, draft(session, "Ausgehen", Condition(F.COUNTERPARTY, Op.CONTAINS, "muster"))
+    )
+    svc.categorize(session)
+    assert (cafe.rule_id, arena.category_id) == (cafe_rule.id, None)
+
+    applied = svc.create_and_apply_rule(
+        session,
+        draft(
+            session,
+            "Urlaub",
+            Condition(F.COUNTERPARTY, Op.REGEX, "rewe|café|arena"),
+            priority=1,
+        ),
+    )
+    assert {rewe.id, cafe.id, other_cafe.id, arena.id} <= {
+        p.transaction_id for p in applied.previous
+    }
+    assert rewe.rule_id == arena.rule_id == applied.rule.id
+    # A later choice by hand survives the undo.
+    svc.set_manual_category(session, [other_cafe.id], drogerie)
+
+    count = svc.revert_rule(session, applied.rule.id, applied.previous)
+
+    assert count == len(applied.previous) - 1
+    assert (rewe.category_id, rewe.category_source) == (drogerie, CategorySource.KEPT)
+    assert (cafe.rule_id, cafe.category_source) == (cafe_rule.id, CategorySource.RULE)
+    assert (arena.category_id, arena.category_source) == (None, CategorySource.NONE)
+    assert (other_cafe.category_id, other_cafe.category_source) == (
+        drogerie,
+        CategorySource.MANUAL,
+    )
+    with pytest.raises(NotFoundError):
+        svc.revert_rule(session, applied.rule.id, applied.previous)

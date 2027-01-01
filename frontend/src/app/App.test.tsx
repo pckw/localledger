@@ -145,6 +145,24 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Jahr' }).getAttribute('aria-pressed')).toBe('true')
   })
 
+  it('zeigt die Zahl offener Umsätze und führt zu ihren Gruppen', async () => {
+    mockApi({
+      'GET /api/accounts': () => [account],
+      'GET /api/transactions?limit=1': () => ({ items: [], total: 0 }),
+      'GET /api/transactions?uncategorized=true&limit=1': () => ({ items: [], total: 59 }),
+      'GET /api/categories': () => [],
+      'GET /api/transactions/by-counterparty?uncategorized=true': () => [],
+    })
+
+    renderApp()
+    fireEvent.click(await screen.findByRole('button', { name: /^59 Umsätze ohne Kategorie/ }))
+
+    expect(
+      (await screen.findByRole('button', { name: 'Nach Gegenpartei' })).getAttribute('aria-pressed'),
+    ).toBe('true')
+    expect(screen.getByLabelText<HTMLSelectElement>('Kategorie').value).toBe('none')
+  })
+
   it('meldet fehlende Verbindung zum Backend', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))))
 

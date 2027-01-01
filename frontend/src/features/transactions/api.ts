@@ -39,6 +39,15 @@ export function useCounterpartyGroups(filter: TransactionFilter) {
   })
 }
 
+/** Number of transactions without a category, for the navigation. */
+export function useUncategorizedCount() {
+  return useQuery({
+    queryKey: ['transactions', 'uncategorized-count'],
+    queryFn: async () =>
+      (await apiGetQuery('/api/transactions', { uncategorized: true, limit: 1 })).total,
+  })
+}
+
 /** Everything a category change touches: lists, groups, counts and reports. */
 function useInvalidateAfterCategorization() {
   const queryClient = useQueryClient()
@@ -59,6 +68,21 @@ export function useSetCategory() {
         category === 'auto' ? { reset_category: true } : { category_id: category },
       ),
     onSuccess: invalidate,
+  })
+}
+
+/** Gives a transaction the category back that it had before a choice by hand. */
+export function useRestoreCategory() {
+  const invalidate = useInvalidateAfterCategorization()
+  return useMutation({
+    mutationFn: async (previous: Transaction) => {
+      const path = `/api/transactions/${String(previous.id)}`
+      await apiPatchJson<Transaction>(path, { category_id: previous.category_id })
+      if (previous.category_source !== 'manual') {
+        await apiPatchJson<Transaction>(path, { reset_category: true })
+      }
+    },
+    onSettled: invalidate,
   })
 }
 

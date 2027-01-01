@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { formatCents, formatDate } from '../components/format'
+import { Fragment, useLayoutEffect, useRef, useState } from 'react'
+import { formatCents, formatCount, formatDate, plural } from '../components/format'
 import { useAccounts } from '../features/accounts/api'
 import { BackupPage } from '../features/backup/BackupPage'
 import { ImportPage } from '../features/import/ImportPage'
 import { ReportPage } from '../features/reports/ReportPage'
 import { CategoriesAndRulesPage } from '../features/rules/CategoriesAndRulesPage'
+import { useUncategorizedCount } from '../features/transactions/api'
 import { TransactionsPage } from '../features/transactions/TransactionsPage'
 import { NavigationContext, type Route, type ViewId } from './navigation'
 
@@ -15,6 +16,20 @@ const VIEWS: readonly { id: ViewId; label: string }[] = [
   { id: 'import', label: 'Import' },
   { id: 'backup', label: 'Sicherung' },
 ]
+
+/** Number of transactions still to be categorized; leads to them, grouped by counterparty. */
+function OpenTransactions({ onOpen }: { onOpen: () => void }) {
+  const count = useUncategorizedCount().data ?? 0
+  if (count === 0) {
+    return null
+  }
+  const label = `${plural(count, 'Umsatz', 'Umsätze')} ohne Kategorie: jetzt zuordnen`
+  return (
+    <button type="button" className="nav-count" aria-label={label} title={label} onClick={onOpen}>
+      {formatCount(count)}
+    </button>
+  )
+}
 
 function AccountStatus() {
   const accounts = useAccounts()
@@ -101,16 +116,28 @@ export function App() {
           <span className="shell__title">LocalLedger</span>
           <nav aria-label="Hauptnavigation">
             {VIEWS.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                aria-current={route.view === entry.id ? 'page' : undefined}
-                onClick={() => {
-                  navigate({ view: entry.id })
-                }}
-              >
-                {entry.label}
-              </button>
+              <Fragment key={entry.id}>
+                <button
+                  type="button"
+                  aria-current={route.view === entry.id ? 'page' : undefined}
+                  onClick={() => {
+                    navigate({ view: entry.id })
+                  }}
+                >
+                  {entry.label}
+                </button>
+                {entry.id === 'transactions' && (
+                  <OpenTransactions
+                    onOpen={() => {
+                      navigate({
+                        view: 'transactions',
+                        filter: { category: 'none' },
+                        mode: 'groups',
+                      })
+                    }}
+                  />
+                )}
+              </Fragment>
             ))}
           </nav>
           <AccountStatus />

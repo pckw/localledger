@@ -368,6 +368,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/rules/create-and-apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create And Apply Rule
+         * @description Create a rule and apply all rules; the answer contains what is needed to undo it.
+         */
+        post: operations["create_and_apply_rule_api_rules_create_and_apply_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/rules/reorder": {
         parameters: {
             query?: never;
@@ -444,6 +464,26 @@ export interface paths {
         head?: never;
         /** Update Rule */
         patch: operations["update_rule_api_rules__rule_id__patch"];
+        trace?: never;
+    };
+    "/api/rules/{rule_id}/revert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revert Rule
+         * @description Undo ``create-and-apply``: delete the rule and restore the former categories.
+         */
+        post: operations["revert_rule_api_rules__rule_id__revert_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/transactions": {
@@ -609,6 +649,12 @@ export interface components {
         AccountUpdateIn: {
             /** Name */
             name?: string | null;
+        };
+        /** AppliedRuleOut */
+        AppliedRuleOut: {
+            /** Previous */
+            previous: components["schemas"]["PreviousCategoryModel"][];
+            rule: components["schemas"]["RuleOut"];
         };
         /** BackupInfoOut */
         BackupInfoOut: {
@@ -1088,6 +1134,18 @@ export interface components {
             /** Line Number */
             line_number: number;
         };
+        /**
+         * PreviousCategoryModel
+         * @description Automatic category of a transaction before a new rule took it over.
+         */
+        PreviousCategoryModel: {
+            /** Category Id */
+            category_id: number | null;
+            /** Rule Id */
+            rule_id: number | null;
+            /** Transaction Id */
+            transaction_id: number;
+        };
         /** ReorderIn */
         ReorderIn: {
             /** Rule Ids */
@@ -1118,6 +1176,11 @@ export interface components {
             safety_copy: string;
             /** Transaction Count */
             transaction_count: number;
+        };
+        /** RevertRuleIn */
+        RevertRuleIn: {
+            /** Previous */
+            previous: components["schemas"]["PreviousCategoryModel"][];
         };
         /** RowErrorOut */
         RowErrorOut: {
@@ -2635,6 +2698,66 @@ export interface operations {
             };
         };
     };
+    create_and_apply_rule_api_rules_create_and_apply_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppliedRuleOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     reorder_rules_api_rules_reorder_post: {
         parameters: {
             query?: never;
@@ -2891,6 +3014,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RuleOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revert_rule_api_rules__rule_id__revert_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                rule_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevertRuleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
                 };
             };
             /** @description Unauthorized */

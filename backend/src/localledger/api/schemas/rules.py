@@ -52,6 +52,24 @@ class RuleTestOut(ApiModel):
     sample_transaction_ids: list[int]
 
 
+class PreviousCategoryModel(ApiModel):
+    """Automatic category of a transaction before a new rule took it over."""
+
+    transaction_id: int
+    category_id: int | None
+    rule_id: int | None
+
+
+class AppliedRuleOut(ApiModel):
+    rule: RuleOut
+    #: One entry per transaction the rule took over; send it back to undo the rule.
+    previous: list[PreviousCategoryModel]
+
+
+class RevertRuleIn(ApiModel):
+    previous: list[PreviousCategoryModel]
+
+
 class RuleSuggestionOut(ApiModel):
     name: str
     category_id: int

@@ -51,6 +51,28 @@ export function useSaveRule() {
   })
 }
 
+export type AppliedRule = Schemas['AppliedRuleOut']
+
+/** Create a rule in one step; the result can be passed to `useRevertRule`. */
+export function useCreateAndApplyRule() {
+  const invalidate = useInvalidateAll()
+  return useMutation({
+    mutationFn: (draft: RuleDraft) =>
+      apiPostJson<AppliedRule>('/api/rules/create-and-apply', draft),
+    onSuccess: invalidate,
+  })
+}
+
+/** Delete a just created rule and give its transactions their former categories back. */
+export function useRevertRule() {
+  const invalidate = useInvalidateAll()
+  return useMutation({
+    mutationFn: ({ rule, previous }: AppliedRule) =>
+      apiPostJson<Schemas['CountResponse']>(`/api/rules/${String(rule.id)}/revert`, { previous }),
+    onSuccess: invalidate,
+  })
+}
+
 export function useSetRuleActive() {
   const invalidate = useInvalidateAll()
   return useMutation({

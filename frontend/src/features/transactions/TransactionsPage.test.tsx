@@ -269,6 +269,89 @@ describe('TransactionsPage', () => {
     expect(screen.getByText('Gegenpartei:')).toBeDefined()
   })
 
+  it('macht eine Zuordnung rückgängig', async () => {
+    const { calls } = mockApi({
+      'GET /api/categories': () => categories,
+      [LIST]: () => page([cafe]),
+      'PATCH /api/transactions/2': () => cafe,
+    })
+
+    renderWithClient(<TransactionsPage />)
+    fireEvent.change(await screen.findByLabelText('Kategorie für Café Muster am 17.12.2026'), {
+      target: { value: '3' },
+    })
+    expect(await screen.findByText('Café Muster: Freizeit zugeordnet')).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Rückgängig' }))
+
+    await waitFor(() => {
+      const bodies = calls.filter((c) => c.key.startsWith('PATCH')).map((c) => c.init?.body)
+      expect(bodies).toEqual([
+        JSON.stringify({ category_id: 3 }),
+        JSON.stringify({ category_id: null }),
+        JSON.stringify({ reset_category: true }),
+      ])
+    })
+    await waitFor(() => {
+      expect(screen.queryByText('Café Muster: Freizeit zugeordnet')).toBeNull()
+    })
+  })
+
+  it('bietet keine zweite Regel an, wenn schon eine zutrifft', async () => {
+    mockApi({
+      'GET /api/categories': () => categories,
+      [LIST]: () => page([rewe]),
+      'PATCH /api/transactions/1': () => rewe,
+    })
+
+    renderWithClient(<TransactionsPage />)
+    fireEvent.change(await screen.findByLabelText('Kategorie für REWE Markt GmbH am 17.12.2026'), {
+      target: { value: '3' },
+    })
+    expect(await screen.findByRole('button', { name: 'Rückgängig' })).toBeDefined()
+    expect(screen.queryByRole('button', { name: /^Für alle/ })).toBeNull()
+  })
+
+  it('ordnet eine ganze Gegenpartei mit einer Regel zu und nimmt sie zurück', async () => {
+    const previous = [
+      { transaction_id: 2, category_id: null, rule_id: null },
+      { transaction_id: 5, category_id: null, rule_id: null },
+    ]
+    const { calls } = mockApi({
+      'GET /api/categories': () => categories,
+      'GET /api/transactions/by-counterparty?uncategorized=true': () => [
+        {
+          counterparty: 'Café Muster',
+          count: 2,
+          total_cents: -700,
+          uncategorized_count: 2,
+          first_date: '2026-12-16',
+          last_date: '2026-12-16',
+        },
+      ],
+      'POST /api/rules/create-and-apply': () => ({
+        rule: { id: 7, name: 'Café Muster', category_id: 3 },
+        previous,
+      }),
+      'POST /api/rules/7/revert': () => ({ count: 2 }),
+    })
+
+    renderWithClient(
+      <TransactionsPage initialFilter={{ category: 'none' }} initialMode="groups" />,
+    )
+    fireEvent.change(await screen.findByLabelText('Kategorie für alle Umsätze von Café Muster'), {
+      target: { value: '3' },
+    })
+
+    expect(
+      await screen.findByText('Regel „Café Muster“ angelegt: 2 Umsätze unter Freizeit eingeordnet'),
+    ).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Rückgängig' }))
+    await waitFor(() => {
+      const revert = calls.find((c) => c.key === 'POST /api/rules/7/revert')
+      expect(revert?.init?.body).toBe(JSON.stringify({ previous }))
+    })
+  })
+
   it('erstellt eine Regel aus einem Umsatz, testet und wendet sie an', async () => {
     const suggestion = {
       name: 'REWE Markt GmbH',

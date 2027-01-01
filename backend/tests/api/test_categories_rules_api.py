@@ -181,3 +181,31 @@ def test_deleted_category_frees_manual_transactions(client: TestClient, imported
     client.post("/api/rules/apply")
     rewe = client.get("/api/transactions", params={"q": "REWE"}).json()["items"][0]
     assert (rewe["category_id"], rewe["category_source"]) == (ausgehen, "rule")
+
+
+def test_create_apply_and_revert_rule(client: TestClient, imported: int) -> None:
+    rule = {
+        "name": "REWE",
+        "category_id": cid(client, "Lebensmittel"),
+        "conditions": [{"field": "counterparty", "operator": "contains", "value": "rewe"}],
+    }
+
+    def rewe() -> dict[str, object]:
+        item: dict[str, object] = client.get("/api/transactions", params={"q": "REWE"}).json()[
+            "items"
+        ][0]
+        return item
+
+    response = client.post("/api/rules/create-and-apply", json=rule)
+    assert response.status_code == 201, response.text
+    applied = response.json()
+    assert applied["previous"] == [
+        {"transaction_id": rewe()["id"], "category_id": None, "rule_id": None}
+    ]
+    assert rewe()["category_source"] == "rule"
+
+    url = f"/api/rules/{applied['rule']['id']}/revert"
+    assert client.post(url, json={"previous": applied["previous"]}).json() == {"count": 1}
+    assert (rewe()["category_id"], rewe()["category_source"]) == (None, "none")
+    assert client.get("/api/rules").json() == []
+    assert client.post(url, json={"previous": []}).status_code == 404
