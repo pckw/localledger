@@ -17,11 +17,6 @@ Target platforms are macOS, Windows and Linux. The user interface is in German.
   gobject-introspection 1.0). On Debian/Ubuntu:
   `sudo apt-get install libgirepository1.0-dev libcairo2-dev pkg-config gir1.2-webkit2-4.1`
 
-## Data from before the renaming
-
-Up to version 1.0.0 the app was called "Finanzplaner". Existing data stays in the old data
-directory and is still used from there; old backups can be restored (ADR 0015).
-
 ## Development
 
 Backend (in the `backend/` folder):
