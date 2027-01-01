@@ -433,6 +433,35 @@ button.link {
   background: var(--surface);
 }
 
+/* Stays in view at the right edge, however far the page is scrolled. */
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 2;
+  width: min(32rem, 100vw);
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -4px 0 16px rgb(0 0 0 / 15%);
+}
+
+.drawer .panel {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+/* Result of an action on a long list: visible without scrolling back up. */
+.status-message {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
 .transactions .purpose {
   max-width: 28rem;
   overflow-wrap: anywhere;

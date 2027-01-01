@@ -1,4 +1,5 @@
 import { useState, type DragEvent } from 'react'
+import { Drawer } from '../../components/Drawer'
 import { plural } from '../../components/format'
 import { categoryLabel, type Category } from '../categories/api'
 import {
@@ -66,6 +67,8 @@ export function RulesPanel({ categories }: { categories: readonly Category[] }) 
     setOverIndex(null)
   }
 
+  const title =
+    editing?.kind === 'edit' ? `Regel „${editing.rule.name}“ bearbeiten` : 'Neue Regel'
   const error = reorder.error ?? setActive.error ?? remove.error ?? apply.error
 
   return (
@@ -98,7 +101,11 @@ export function RulesPanel({ categories }: { categories: readonly Category[] }) 
           </button>
         </div>
       </div>
-      {message !== null && <p role="status">{message}</p>}
+      {message !== null && (
+        <p role="status" className="status-message">
+          {message}
+        </p>
+      )}
       {error !== null && (
         <p role="alert" className="notice notice--error">
           {error.message}
@@ -106,31 +113,38 @@ export function RulesPanel({ categories }: { categories: readonly Category[] }) 
       )}
 
       {editing !== null && (
-        <RuleForm
+        <Drawer
           key={editing.kind === 'edit' ? editing.rule.id : 'new'}
-          title={editing.kind === 'edit' ? `Regel „${editing.rule.name}“ bearbeiten` : 'Neue Regel'}
-          initial={editing.kind === 'edit' ? editing.rule : NEW_RULE}
-          ruleId={editing.kind === 'edit' ? editing.rule.id : null}
-          categories={categories}
-          saving={save.isPending}
-          error={save.error}
-          onSave={(draft) => {
-            save.mutate(
-              { draft, ruleId: editing.kind === 'edit' ? editing.rule.id : null },
-              {
-                onSuccess: ({ rule, changed }) => {
-                  setEditing(null)
-                  setMessage(
-                    `Regel „${rule.name}“ gespeichert. ${plural(changed, 'Umsatz wurde', 'Umsätze wurden')} neu zugeordnet.`,
-                  )
-                },
-              },
-            )
-          }}
-          onCancel={() => {
+          label={title}
+          onClose={() => {
             setEditing(null)
           }}
-        />
+        >
+          <RuleForm
+            title={title}
+            initial={editing.kind === 'edit' ? editing.rule : NEW_RULE}
+            ruleId={editing.kind === 'edit' ? editing.rule.id : null}
+            categories={categories}
+            saving={save.isPending}
+            error={save.error}
+            onSave={(draft) => {
+              save.mutate(
+                { draft, ruleId: editing.kind === 'edit' ? editing.rule.id : null },
+                {
+                  onSuccess: ({ rule, changed }) => {
+                    setEditing(null)
+                    setMessage(
+                      `Regel „${rule.name}“ gespeichert. ${plural(changed, 'Umsatz wurde', 'Umsätze wurden')} neu zugeordnet.`,
+                    )
+                  },
+                },
+              )
+            }}
+            onCancel={() => {
+              setEditing(null)
+            }}
+          />
+        </Drawer>
       )}
 
       {rules.data.length === 0 ? (
