@@ -1,0 +1,71 @@
+[project]
+name = "localledger"
+version = "1.0.0"
+description = "Lokale Desktop-App zur Übersicht über die eigenen Finanzen"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.168.3",
+    "platformdirs>=4.16",
+    "python-multipart>=0.0.37",
+    "pywebview>=6.2.1 ; sys_platform != 'linux'",
+    "pywebview[gtk]>=6.2.1 ; sys_platform == 'linux'",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58",
+]
+
+[project.scripts]
+localledger = "localledger.__main__:main"
+
+[dependency-groups]
+build = [
+    "pyinstaller>=6.22",
+]
+dev = [
+    "httpx2>=2.18",
+    "mypy>=2.5",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.17,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+    "PTH", # use pathlib
+    "DTZ", # timezone-aware datetimes
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+warn_unused_configs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+
+# Strict checking for the pure core (AGENTS.md: mypy strict for domain/ and services/).
+[[tool.mypy.overrides]]
+module = ["localledger.domain.*", "localledger.services.*"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-ra"]

@@ -1,0 +1,22 @@
+# Gemeinsame Adresse für alle Apps auf dem Pi: http://raspberrypi/<app>/
+# Gehört nach /etc/nginx/sites-available/heimnetz.
+# Jede App bekommt eine eigene Datei in /etc/nginx/heimnetz.d/.
+server {
+    # Nur IPv4: Geräte im Heimnetz haben oft öffentliche IPv6-Adressen.
+    listen 80 default_server;
+    server_name _;
+
+    # Nur Geräte im Heimnetz
+    allow 127.0.0.0/8;
+    allow 10.0.0.0/8;
+    allow 172.16.0.0/12;
+    allow 192.168.0.0/16;
+    deny all;
+
+    # Startseite: führt vorerst direkt zu LocalLedger
+    location = / {
+        return 302 /finanzplaner/;
+    }
+
+    include /etc/nginx/heimnetz.d/*.conf;
+}

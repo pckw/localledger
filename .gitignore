@@ -1,0 +1,25 @@
+# Echte Bank-Exporte und lokale Daten (personenbezogen!)
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.spec
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# System / Editor
+.DS_Store
+.idea/
+.vscode/

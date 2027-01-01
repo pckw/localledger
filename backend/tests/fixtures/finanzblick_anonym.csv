@@ -1,0 +1,8 @@
+Buchungsdatum;Wertstellungsdatum;Empfaenger;Verwendungszweck;Buchungstext;Betrag;DE00000000000000000000;BIC;Kategorie;Konto;Umbuchung;Notiz;Schlagworte;SteuerKategorie;ParentKategorie;AbweichenderEmpfaenger;Splitbuchung;Auswertungsdatum
+05.11.2026;05.11.2026;Erika Muster;Miete;EURO-Ueberweisung;786,00;DE02120300000000202051;BYLADEM1001;Miete;DE89370400440999999999;;;;;Miete;;false;05.11.2026
+05.11.2026;05.11.2026;Gaststaette Beispiel;Verwendungszweck ABC;Lastschrift (Einzugsermaechtigung);-56,00;DE02120300000000202051;BYLADEM1001;Gastro;DE89370400440999999999;;Geburtstag;;;Freizeit;;false;05.11.2026
+05.11.2026;05.11.2026;Markt Beispiel;Verwendungszweck ABC;Lastschrift (Einzugsermaechtigung);-5,57;DE02120300000000202051;BYLADEM1001;Nahrungsmittel & Getraenke;DE89370400440999999999;;;;;Haushalt & Lebenshalt.;;false;05.11.2026
+05.11.2026;05.11.2026;Markt Beispiel;Verwendungszweck ABC;Lastschrift (Einzugsermaechtigung);-5,57;DE02120300000000202051;BYLADEM1001;Nahrungsmittel & Getraenke;DE89370400440999999999;;;;;Haushalt & Lebenshalt.;;false;05.11.2026
+02.11.2026;02.11.2026;Institut Beispiel;Verwendungszweck ABC;Dauerauftrag;-1.330,00;DE02120300000000202051;BYLADEM1001;Ausbildung;DE89370400440999999999;;;;;Ausbildung;;false;02.11.2026
+02.11.2026;02.11.2026;Unbekannt;Verwendungszweck ABC;Dauerauftrag;-20,00;DE02120300000000202051;BYLADEM1001;;DE89370400440999999999;;;;;;;false;02.11.2026
+02.11.2026;02.11.2026;Kartenhaus;Verwendungszweck ABC;Lastschrift;-12,00;DE02120300000000202051;BYLADEM1001;Gastro;DE11520513735120710131;;;;;Freizeit;;false;02.11.2026

@@ -1,0 +1,84 @@
+name: Build
+
+# Desktop app for macOS, Windows and Linux (PyInstaller, ADR 0010).
+# Runs on version tags and by hand; the result is a workflow artifact.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: App (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Frontend bauen
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+          python-version: "3.12"
+      # Build headers for PyGObject (see ci.yml), WebKitGTK for the window and
+      # a virtual display for the start check.
+      - name: GTK-Bibliotheken installieren (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgirepository1.0-dev libcairo2-dev pkg-config \
+            gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb
+      - name: App bauen
+        working-directory: backend
+        run: |
+          uv sync --locked --group build
+          uv run --group build python packaging/build.py
+      # The built app must start without uv, Python or Node (DoD AP12).
+      - name: Gebaute App prüfen (macOS)
+        if: runner.os == 'macOS'
+        working-directory: backend
+        env:
+          LOCALLEDGER_DATA_DIR: ${{ runner.temp }}/check
+        run: dist/LocalLedger.app/Contents/MacOS/LocalLedger --check
+      - name: Gebaute App prüfen (Linux)
+        if: runner.os == 'Linux'
+        working-directory: backend
+        env:
+          LOCALLEDGER_DATA_DIR: ${{ runner.temp }}/check
+        run: xvfb-run dist/LocalLedger/LocalLedger --check
+      - name: Gebaute App prüfen (Windows)
+        if: runner.os == 'Windows'
+        working-directory: backend
+        env:
+          LOCALLEDGER_DATA_DIR: ${{ runner.temp }}\check
+        shell: pwsh
+        # A windowed .exe returns at once; wait for it to get the exit code.
+        run: |
+          $p = Start-Process -FilePath dist\LocalLedger\LocalLedger.exe -ArgumentList '--check' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Prüfung fehlgeschlagen (Exit-Code $($p.ExitCode))" }
+          if (-not (Test-Path "$env:LOCALLEDGER_DATA_DIR\localledger.sqlite")) { throw "Keine Datenbank angelegt" }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LocalLedger-${{ runner.os }}
+          path: |
+            backend/dist/*.zip
+            backend/dist/*.tar.gz
+          if-no-files-found: error

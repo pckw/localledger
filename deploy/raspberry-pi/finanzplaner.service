@@ -1,0 +1,33 @@
+# Dienst, Benutzer und Pfade heißen weiter finanzplaner (früherer Name der App, ADR 0015).
+[Unit]
+Description=LocalLedger im Heimnetz
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=finanzplaner
+Group=finanzplaner
+Environment=LOCALLEDGER_DATA_DIR=/var/lib/finanzplaner
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/default/finanzplaner
+ExecStart=/opt/finanzplaner/app/backend/.venv/bin/localledger --serve
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+# Verbindungen nur mit dem Heimnetz, in beide Richtungen
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+# Schreiben darf der Dienst nur in sein Datenverzeichnis
+ProtectSystem=strict
+ReadWritePaths=/var/lib/finanzplaner
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

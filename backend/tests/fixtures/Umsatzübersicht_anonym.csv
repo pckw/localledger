@@ -1,0 +1,18 @@
+﻿Allgemeine Informationen;;;;;;;;;;;
+Konto;Inhaber;Exportdatum;;;;;;;;;
+999999999;Tom Test, Lisa Test;19.12.2026, 16:52:44;;;;;;;;;
+;;;;;;;;;;;
+Kontostand;;;;;;;;;;;
+Saldo;Währung für Saldo;Datum;max. Verfügungsrahmen;Währung für max. Verfügungsrahmen;;;;;;;
+5.235,35;EUR;19.12.2026;5.235,35;EUR;;;;;;;
+Kontoumsätze;;;;;;;;;;;
+Buchung ;Valuta;Sender / Empfänger;IBAN;BIC;Buchungstext;Verwendungszweck;Kategorie;Stichwörter;Umsatz geteilt;Betrag;Währung
+29.12.2026;vorgemerkt;Beispiel Versicherung AG;n/a;n/a;Lastschrift;Vorgemerkter Umsatz: Beitrag Januar;n/a;n/a;n/a;-48,90;EUR
+18.12.2026;vorgemerkt;Café Muster;n/a;n/a;Lastschrift;Vorgemerkter Umsatz: VISA XXX Musterstadt;n/a;n/a;n/a;-4,20;EUR
+17.12.2026;17.12.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Hamburg 36,17 EUR 16.12.   10355411;Lebensmittel;n/a;n/a;-36,17;EUR
+16.12.2026;16.12.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,50 EUR 15.12.;Ausgehen;n/a;n/a;-3,50;EUR
+16.12.2026;16.12.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,50 EUR 15.12.;Ausgehen;n/a;n/a;-3,50;EUR
+15.12.2026;15.12.2026;Max Mustermann;DE02120300000000202051;BYLADEM1001;Dauerauftragsgutschrift;netflix;n/a;n/a;n/a;8,99;EUR
+01.12.2026;01.12.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Dezember;Gehalt;n/a;n/a;3.456,78;EUR
+01.12.2026;01.12.2026;Hausverwaltung Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Dezember Musterstraße 1;Miete;Wohnung;n/a;-1.250,00;EUR
+28.11.2026;28.11.2026;BESUCH ACTION ARENA;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 25,00 EUR 27.11.;Ärzte & Krankenhaus;n/a;n/a;-25,00;EUR

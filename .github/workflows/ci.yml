@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+          # Test against the minimum supported version instead of whatever the runner ships.
+          python-version: "3.12"
+      # pywebview[gtk] pins PyGObject 3.50, which is built from source and needs
+      # gobject-introspection-1.0 (libgirepository1.0-dev) and cairo headers.
+      # GTK/WebKitGTK and xvfb: a test imports the real window backend.
+      - name: GTK-Bibliotheken installieren (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgirepository1.0-dev libcairo2-dev pkg-config \
+            gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb
+      - name: Abhängigkeiten installieren
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Formatierung
+        run: uv run ruff format --check .
+      - name: Typprüfung
+        run: uv run mypy src
+      - name: Tests
+        if: runner.os != 'Linux'
+        run: uv run pytest
+      - name: Tests (Linux, virtuelles Display)
+        if: runner.os == 'Linux'
+        run: xvfb-run uv run pytest
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Abhängigkeiten installieren
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Typprüfung
+        run: pnpm typecheck
+      - name: Tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build

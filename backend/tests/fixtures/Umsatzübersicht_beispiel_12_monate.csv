@@ -1,0 +1,542 @@
+﻿Allgemeine Informationen;;;;;;;;;;;
+Konto;Inhaber;Exportdatum;;;;;;;;;
+123456789;Erika Beispiel, Jonas Beispiel;19.12.2026, 18:04:12;;;;;;;;;
+;;;;;;;;;;;
+Kontostand;;;;;;;;;;;
+Saldo;Währung für Saldo;Datum;max. Verfügungsrahmen;Währung für max. Verfügungsrahmen;;;;;;;
+10.500,90;EUR;19.12.2026;10.500,90;EUR;;;;;;;
+Kontoumsätze;;;;;;;;;;;
+Buchung ;Valuta;Sender / Empfänger;IBAN;BIC;Buchungstext;Verwendungszweck;Kategorie;Stichwörter;Umsatz geteilt;Betrag;Währung
+22.12.2026;vorgemerkt;Beispiel Versicherung AG;n/a;n/a;Lastschrift (Einzugsermächtigung);Vorgemerkter Umsatz: Beitrag Januar;n/a;n/a;n/a;-48,90;EUR
+19.12.2026;vorgemerkt;Café Muster;n/a;n/a;Lastschrift (Einzugsermächtigung);Vorgemerkter Umsatz: VISA XXX Musterstadt;n/a;n/a;n/a;-4,20;EUR
+17.12.2026;17.12.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,44 EUR 17.12.;Lebensmittel;n/a;n/a;-9,44;EUR
+16.12.2026;16.12.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 23,38 EUR 16.12.;Lebensmittel;n/a;n/a;-23,38;EUR
+16.12.2026;16.12.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,60 EUR 14.12.;Ausgehen;n/a;n/a;-8,60;EUR
+15.12.2026;15.12.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Dezember;Sport;n/a;n/a;-29,90;EUR
+15.12.2026;15.12.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.12.2026;15.12.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 41,66 EUR 14.12.;Tanken;n/a;n/a;-41,66;EUR
+14.12.2026;14.12.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 20,94 EUR 14.12.;Lebensmittel;n/a;n/a;-20,94;EUR
+14.12.2026;14.12.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 803339;Shopping;n/a;n/a;-42,87;EUR
+12.12.2026;12.12.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Dezember;Unterhaltung;n/a;n/a;-10,99;EUR
+11.12.2026;11.12.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,58 EUR 11.12.;Drogerie;n/a;n/a;-8,58;EUR
+10.12.2026;10.12.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Dezember;Unterhaltung;n/a;n/a;-13,99;EUR
+10.12.2026;10.12.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,33 EUR 09.12.;Ausgehen;n/a;n/a;-3,33;EUR
+07.12.2026;07.12.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,42 EUR 06.12.;Lebensmittel;n/a;n/a;-8,42;EUR
+06.12.2026;06.12.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Dezember;Versicherungen;n/a;n/a;-48,90;EUR
+05.12.2026;05.12.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Dezember;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.12.2026;04.12.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Dezember;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.12.2026;04.12.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,28 EUR 03.12.;Lebensmittel;n/a;n/a;-7,28;EUR
+03.12.2026;03.12.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Dezember;n/a;n/a;n/a;255,00;EUR
+02.12.2026;02.12.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Dezember;Nebenkosten;n/a;n/a;-142,00;EUR
+02.12.2026;02.12.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 28,72 EUR 02.12.;Lebensmittel;n/a;n/a;-28,72;EUR
+01.12.2026;01.12.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Dezember;Gehalt;n/a;n/a;3.456,78;EUR
+01.12.2026;01.12.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Dezember Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.12.2026;01.12.2026;Rundfunkbeitrag;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag 12/2026-02/2027;n/a;n/a;n/a;-55,08;EUR
+01.12.2026;01.12.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 60,69 EUR 30.11.;Lebensmittel;n/a;n/a;-60,69;EUR
+28.11.2026;28.11.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,82 EUR 27.11.;Lebensmittel;n/a;n/a;-6,82;EUR
+27.11.2026;27.11.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gutschrift;Weihnachtsgeld;n/a;n/a;n/a;1.728,39;EUR
+27.11.2026;27.11.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 52,00 EUR 26.11.;Lebensmittel;n/a;n/a;-52,00;EUR
+27.11.2026;27.11.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 27.11.;Bargeld;n/a;n/a;-100,00;EUR
+26.11.2026;26.11.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 30,94 EUR 25.11.;Lebensmittel;n/a;n/a;-30,94;EUR
+26.11.2026;26.11.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,91 EUR 25.11.;Ausgehen;n/a;n/a;-6,91;EUR
+24.11.2026;24.11.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 38,47 EUR 22.11.;Lebensmittel;n/a;n/a;-38,47;EUR
+23.11.2026;23.11.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 42,78 EUR 22.11.;Lebensmittel;n/a;n/a;-42,78;EUR
+23.11.2026;23.11.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 55,97 EUR 21.11.;Tanken;n/a;n/a;-55,97;EUR
+21.11.2026;21.11.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,51 EUR 19.11.;Lebensmittel;n/a;n/a;-9,51;EUR
+21.11.2026;21.11.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,30 EUR 19.11.;Lebensmittel;n/a;n/a;-9,30;EUR
+21.11.2026;21.11.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 61,98 EUR 19.11.;Tanken;n/a;n/a;-61,98;EUR
+20.11.2026;20.11.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag November;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.11.2026;20.11.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,41 EUR 19.11.;Lebensmittel;n/a;n/a;-5,41;EUR
+20.11.2026;20.11.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 39,13 EUR 19.11.;Ausgehen;n/a;n/a;-39,13;EUR
+20.11.2026;20.11.2026;Buchhandlung Seite;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 26,48 EUR 20.11.;Freizeit;n/a;n/a;-26,48;EUR
+17.11.2026;17.11.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 42,80 EUR 15.11.;Lebensmittel;n/a;n/a;-42,80;EUR
+17.11.2026;17.11.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,91 EUR 16.11.;Ausgehen;n/a;n/a;-10,91;EUR
+16.11.2026;16.11.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 64,96 EUR 16.11.;Lebensmittel;n/a;n/a;-64,96;EUR
+16.11.2026;16.11.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,51 EUR 15.11.;Lebensmittel;n/a;n/a;-4,51;EUR
+15.11.2026;15.11.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag November;Sport;n/a;n/a;-29,90;EUR
+15.11.2026;15.11.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+12.11.2026;12.11.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium November;Unterhaltung;n/a;n/a;-10,99;EUR
+12.11.2026;12.11.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 88,20 EUR 10.11.;Lebensmittel;n/a;n/a;-88,20;EUR
+12.11.2026;12.11.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,27 EUR 10.11.;Ausgehen;n/a;n/a;-4,27;EUR
+10.11.2026;10.11.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo November;Unterhaltung;n/a;n/a;-13,99;EUR
+10.11.2026;10.11.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,15 EUR 10.11.;Lebensmittel;n/a;n/a;-32,15;EUR
+08.11.2026;08.11.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 482431;Reisen;n/a;n/a;-46,73;EUR
+07.11.2026;07.11.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,75 EUR 07.11.;Lebensmittel;n/a;n/a;-8,75;EUR
+06.11.2026;06.11.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht November;Versicherungen;n/a;n/a;-48,90;EUR
+06.11.2026;06.11.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 82,58 EUR 06.11.;Ausgehen;n/a;n/a;-82,58;EUR
+06.11.2026;06.11.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 72,45 EUR 04.11.;Tanken;n/a;n/a;-72,45;EUR
+06.11.2026;06.11.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 06.11.;Bargeld;n/a;n/a;-100,00;EUR
+05.11.2026;05.11.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung November;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.11.2026;04.11.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet November;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.11.2026;04.11.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,05 EUR 04.11.;Lebensmittel;n/a;n/a;-4,05;EUR
+04.11.2026;04.11.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 26,18 EUR 04.11.;Drogerie;n/a;n/a;-26,18;EUR
+03.11.2026;03.11.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld November;n/a;n/a;n/a;255,00;EUR
+02.11.2026;02.11.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas November;Nebenkosten;n/a;n/a;-142,00;EUR
+02.11.2026;02.11.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,57 EUR 02.11.;Ausgehen;n/a;n/a;-10,57;EUR
+01.11.2026;01.11.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt November;Gehalt;n/a;n/a;3.456,78;EUR
+01.11.2026;01.11.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete November Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+30.10.2026;30.10.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 92,56 EUR 30.10.;Lebensmittel;n/a;n/a;-92,56;EUR
+30.10.2026;30.10.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,06 EUR 29.10.;Lebensmittel;n/a;n/a;-9,06;EUR
+28.10.2026;28.10.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 534178;Shopping;n/a;n/a;-98,00;EUR
+27.10.2026;27.10.2026;Kino Lichtspiel;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 12,70 EUR 25.10.;Freizeit;n/a;n/a;-12,70;EUR
+26.10.2026;26.10.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,20 EUR 26.10.;Ausgehen;n/a;n/a;-7,20;EUR
+23.10.2026;23.10.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 66,62 EUR 21.10.;Lebensmittel;n/a;n/a;-66,62;EUR
+21.10.2026;21.10.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 24,93 EUR 20.10.;Lebensmittel;n/a;n/a;-24,93;EUR
+21.10.2026;21.10.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 11,96 EUR 19.10.;Lebensmittel;n/a;n/a;-11,96;EUR
+20.10.2026;20.10.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Oktober;Kinderbetreuung;n/a;n/a;-185,00;EUR
+19.10.2026;19.10.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,67 EUR 17.10.;Lebensmittel;n/a;n/a;-3,67;EUR
+17.10.2026;17.10.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 15,44 EUR 15.10.;Lebensmittel;n/a;n/a;-15,44;EUR
+16.10.2026;16.10.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,33 EUR 16.10.;Lebensmittel;n/a;n/a;-10,33;EUR
+15.10.2026;15.10.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Oktober;Sport;n/a;n/a;-29,90;EUR
+15.10.2026;15.10.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.10.2026;15.10.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,24 EUR 13.10.;Ausgehen;n/a;n/a;-3,24;EUR
+15.10.2026;15.10.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 576356;Reisen;n/a;n/a;-74,11;EUR
+13.10.2026;13.10.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 71,75 EUR 12.10.;Lebensmittel;n/a;n/a;-71,75;EUR
+12.10.2026;12.10.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Oktober;Unterhaltung;n/a;n/a;-10,99;EUR
+10.10.2026;10.10.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Oktober;Unterhaltung;n/a;n/a;-13,99;EUR
+10.10.2026;10.10.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,80 EUR 08.10.;Lebensmittel;n/a;n/a;-9,80;EUR
+09.10.2026;09.10.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 26,72 EUR 09.10.;Lebensmittel;n/a;n/a;-26,72;EUR
+09.10.2026;09.10.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,71 EUR 08.10.;Ausgehen;n/a;n/a;-7,71;EUR
+09.10.2026;09.10.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 09.10.;Bargeld;n/a;n/a;-200,00;EUR
+09.10.2026;09.10.2026;Dr. med. Muster;DE02120300000000202051;BYLADEM1001;Überweisung;Rechnung 2026-4411;Ärzte & Krankenhaus;n/a;n/a;-86,43;EUR
+08.10.2026;08.10.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 55,92 EUR 06.10.;Lebensmittel;n/a;n/a;-55,92;EUR
+06.10.2026;06.10.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Oktober;Versicherungen;n/a;n/a;-48,90;EUR
+06.10.2026;06.10.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,48 EUR 05.10.;Lebensmittel;n/a;n/a;-4,48;EUR
+06.10.2026;06.10.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,10 EUR 06.10.;Drogerie;n/a;n/a;-5,10;EUR
+05.10.2026;05.10.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Oktober;Internet & Telefon;n/a;n/a;-19,99;EUR
+05.10.2026;05.10.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 52,22 EUR 03.10.;Lebensmittel;n/a;n/a;-52,22;EUR
+05.10.2026;05.10.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 80,55 EUR 04.10.;Tanken;n/a;n/a;-80,55;EUR
+04.10.2026;04.10.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Oktober;Internet & Telefon;n/a;n/a;-39,99;EUR
+03.10.2026;03.10.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Oktober;n/a;n/a;n/a;255,00;EUR
+03.10.2026;03.10.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 51,36 EUR 02.10.;Lebensmittel;n/a;n/a;-51,36;EUR
+03.10.2026;03.10.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 74,89 EUR 02.10.;Ausgehen;n/a;n/a;-74,89;EUR
+02.10.2026;02.10.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Oktober;Nebenkosten;n/a;n/a;-142,00;EUR
+02.10.2026;02.10.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 713458;Reisen;n/a;n/a;-23,76;EUR
+01.10.2026;01.10.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Oktober;Gehalt;n/a;n/a;3.456,78;EUR
+01.10.2026;01.10.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Oktober Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.10.2026;01.10.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,06 EUR 01.10.;Ausgehen;n/a;n/a;-8,06;EUR
+29.09.2026;29.09.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,37 EUR 29.09.;Lebensmittel;n/a;n/a;-3,37;EUR
+24.09.2026;24.09.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,23 EUR 24.09.;Lebensmittel;n/a;n/a;-10,23;EUR
+23.09.2026;23.09.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 70,27 EUR 22.09.;Lebensmittel;n/a;n/a;-70,27;EUR
+23.09.2026;23.09.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,20 EUR 23.09.;Ausgehen;n/a;n/a;-8,20;EUR
+23.09.2026;23.09.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 566820;Shopping;n/a;n/a;-116,34;EUR
+22.09.2026;22.09.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 57,84 EUR 22.09.;Tanken;n/a;n/a;-57,84;EUR
+22.09.2026;22.09.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 948404;Shopping;n/a;n/a;-130,66;EUR
+21.09.2026;21.09.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 18,87 EUR 19.09.;Lebensmittel;n/a;n/a;-18,87;EUR
+21.09.2026;21.09.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,60 EUR 21.09.;Lebensmittel;n/a;n/a;-5,60;EUR
+21.09.2026;21.09.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,11 EUR 20.09.;Ausgehen;n/a;n/a;-7,11;EUR
+21.09.2026;21.09.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 746363;Reisen;n/a;n/a;-56,03;EUR
+20.09.2026;20.09.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag September;Kinderbetreuung;n/a;n/a;-185,00;EUR
+19.09.2026;19.09.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,87 EUR 19.09.;Lebensmittel;n/a;n/a;-32,87;EUR
+15.09.2026;15.09.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag September;Sport;n/a;n/a;-29,90;EUR
+15.09.2026;15.09.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.09.2026;15.09.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 11,44 EUR 14.09.;Lebensmittel;n/a;n/a;-11,44;EUR
+15.09.2026;15.09.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 50,93 EUR 15.09.;Ausgehen;n/a;n/a;-50,93;EUR
+14.09.2026;14.09.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 768233;Reisen;n/a;n/a;-32,03;EUR
+13.09.2026;13.09.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 426814;Reisen;n/a;n/a;-48,65;EUR
+12.09.2026;12.09.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium September;Unterhaltung;n/a;n/a;-10,99;EUR
+12.09.2026;12.09.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 66,35 EUR 11.09.;Lebensmittel;n/a;n/a;-66,35;EUR
+11.09.2026;11.09.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 49,44 EUR 11.09.;Lebensmittel;n/a;n/a;-49,44;EUR
+11.09.2026;11.09.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 51,31 EUR 11.09.;Lebensmittel;n/a;n/a;-51,31;EUR
+10.09.2026;10.09.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo September;Unterhaltung;n/a;n/a;-13,99;EUR
+10.09.2026;10.09.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,16 EUR 09.09.;Ausgehen;n/a;n/a;-10,16;EUR
+10.09.2026;10.09.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 888648;Shopping;n/a;n/a;-90,02;EUR
+09.09.2026;09.09.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,75 EUR 08.09.;Lebensmittel;n/a;n/a;-3,75;EUR
+07.09.2026;07.09.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,49 EUR 06.09.;Drogerie;n/a;n/a;-8,49;EUR
+06.09.2026;06.09.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht September;Versicherungen;n/a;n/a;-48,90;EUR
+05.09.2026;05.09.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung September;Internet & Telefon;n/a;n/a;-19,99;EUR
+05.09.2026;05.09.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 677715;Shopping;n/a;n/a;-145,10;EUR
+04.09.2026;04.09.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet September;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.09.2026;04.09.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 88,36 EUR 02.09.;Lebensmittel;n/a;n/a;-88,36;EUR
+04.09.2026;04.09.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 29,23 EUR 02.09.;Lebensmittel;n/a;n/a;-29,23;EUR
+03.09.2026;03.09.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld September;n/a;n/a;n/a;255,00;EUR
+03.09.2026;03.09.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,34 EUR 02.09.;Lebensmittel;n/a;n/a;-32,34;EUR
+03.09.2026;03.09.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,32 EUR 03.09.;Ausgehen;n/a;n/a;-7,32;EUR
+02.09.2026;02.09.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas September;Nebenkosten;n/a;n/a;-142,00;EUR
+02.09.2026;02.09.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 65,94 EUR 01.09.;Lebensmittel;n/a;n/a;-65,94;EUR
+02.09.2026;02.09.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 538242;Shopping;n/a;n/a;-72,63;EUR
+01.09.2026;01.09.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt September;Gehalt;n/a;n/a;3.456,78;EUR
+01.09.2026;01.09.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete September Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.09.2026;01.09.2026;Rundfunkbeitrag;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag 09-11/2026;n/a;n/a;n/a;-55,08;EUR
+01.09.2026;01.09.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 70,80 EUR 31.08.;Lebensmittel;n/a;n/a;-70,80;EUR
+01.09.2026;01.09.2026;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 23,47 EUR 01.09.;Ärzte & Krankenhaus;n/a;n/a;-23,47;EUR
+01.09.2026;01.09.2026;Modeladen Online GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Bestellung Kleidung 141648;Kleidung;n/a;n/a;-77,74;EUR
+31.08.2026;31.08.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 31,20 EUR 30.08.;Lebensmittel;n/a;n/a;-31,20;EUR
+31.08.2026;31.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,66 EUR 30.08.;Ausgehen;n/a;n/a;-6,66;EUR
+28.08.2026;28.08.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 60,68 EUR 28.08.;Lebensmittel;n/a;n/a;-60,68;EUR
+28.08.2026;28.08.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 44,74 EUR 27.08.;Lebensmittel;n/a;n/a;-44,74;EUR
+28.08.2026;28.08.2026;Modeladen Online GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Bestellung Kleidung 865495;Kleidung;n/a;n/a;-32,45;EUR
+26.08.2026;26.08.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,84 EUR 25.08.;Lebensmittel;n/a;n/a;-5,84;EUR
+26.08.2026;26.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,05 EUR 24.08.;Ausgehen;n/a;n/a;-6,05;EUR
+25.08.2026;25.08.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 428717;Reisen;n/a;n/a;-70,55;EUR
+24.08.2026;24.08.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 25,63 EUR 23.08.;Drogerie;n/a;n/a;-25,63;EUR
+20.08.2026;20.08.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag August;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.08.2026;20.08.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,04 EUR 18.08.;Lebensmittel;n/a;n/a;-4,04;EUR
+20.08.2026;20.08.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 167792;Shopping;n/a;n/a;-47,88;EUR
+15.08.2026;15.08.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag August;Sport;n/a;n/a;-29,90;EUR
+15.08.2026;15.08.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+14.08.2026;14.08.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 56,40 EUR 12.08.;Lebensmittel;n/a;n/a;-56,40;EUR
+14.08.2026;14.08.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 29,44 EUR 13.08.;Lebensmittel;n/a;n/a;-29,44;EUR
+14.08.2026;14.08.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 14.08.;Bargeld;n/a;n/a;-100,00;EUR
+14.08.2026;14.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,50 EUR 13.08.;Ausgehen;n/a;n/a;-3,50;EUR
+14.08.2026;14.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,50 EUR 13.08.;Ausgehen;n/a;n/a;-3,50;EUR
+12.08.2026;12.08.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium August;Unterhaltung;n/a;n/a;-10,99;EUR
+11.08.2026;11.08.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 50,96 EUR 09.08.;Ausgehen;n/a;n/a;-50,96;EUR
+10.08.2026;10.08.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo August;Unterhaltung;n/a;n/a;-13,99;EUR
+10.08.2026;10.08.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,50 EUR 10.08.;Lebensmittel;n/a;n/a;-5,50;EUR
+08.08.2026;08.08.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 86,02 EUR 06.08.;Lebensmittel;n/a;n/a;-86,02;EUR
+08.08.2026;08.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,86 EUR 07.08.;Ausgehen;n/a;n/a;-8,86;EUR
+07.08.2026;07.08.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 56,45 EUR 06.08.;Lebensmittel;n/a;n/a;-56,45;EUR
+07.08.2026;07.08.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 29,63 EUR 06.08.;Lebensmittel;n/a;n/a;-29,63;EUR
+07.08.2026;07.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,15 EUR 05.08.;Ausgehen;n/a;n/a;-6,15;EUR
+06.08.2026;06.08.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht August;Versicherungen;n/a;n/a;-48,90;EUR
+06.08.2026;06.08.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,15 EUR 05.08.;Lebensmittel;n/a;n/a;-8,15;EUR
+05.08.2026;05.08.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung August;Internet & Telefon;n/a;n/a;-19,99;EUR
+05.08.2026;05.08.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 66,15 EUR 04.08.;Lebensmittel;n/a;n/a;-66,15;EUR
+04.08.2026;04.08.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet August;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.08.2026;04.08.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 42,72 EUR 03.08.;Lebensmittel;n/a;n/a;-42,72;EUR
+04.08.2026;04.08.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,63 EUR 02.08.;Ausgehen;n/a;n/a;-7,63;EUR
+04.08.2026;04.08.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 36,16 EUR 04.08.;Ausgehen;n/a;n/a;-36,16;EUR
+03.08.2026;03.08.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld August;n/a;n/a;n/a;255,00;EUR
+03.08.2026;03.08.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 61,47 EUR 02.08.;Ausgehen;n/a;n/a;-61,47;EUR
+02.08.2026;02.08.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas August;Nebenkosten;n/a;n/a;-142,00;EUR
+01.08.2026;01.08.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt August;Gehalt;n/a;n/a;3.456,78;EUR
+01.08.2026;01.08.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete August Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+31.07.2026;31.07.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 54,90 EUR 30.07.;Lebensmittel;n/a;n/a;-54,90;EUR
+31.07.2026;31.07.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,55 EUR 30.07.;Ausgehen;n/a;n/a;-3,55;EUR
+30.07.2026;30.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 79,55 EUR 29.07.;Lebensmittel;n/a;n/a;-79,55;EUR
+28.07.2026;28.07.2026;Finanzamt Musterstadt;DE02120300000000202051;BYLADEM1001;Gutschrift;Einkommensteuer 2025 Erstattung;n/a;n/a;n/a;843,12;EUR
+28.07.2026;28.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 47,19 EUR 27.07.;Lebensmittel;n/a;n/a;-47,19;EUR
+28.07.2026;28.07.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,06 EUR 27.07.;Lebensmittel;n/a;n/a;-3,06;EUR
+27.07.2026;27.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 34,72 EUR 25.07.;Lebensmittel;n/a;n/a;-34,72;EUR
+25.07.2026;25.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 80,36 EUR 24.07.;Lebensmittel;n/a;n/a;-80,36;EUR
+25.07.2026;25.07.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,48 EUR 24.07.;Ausgehen;n/a;n/a;-9,48;EUR
+24.07.2026;24.07.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 50,56 EUR 24.07.;Lebensmittel;n/a;n/a;-50,56;EUR
+24.07.2026;24.07.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 24.07.;Bargeld;n/a;n/a;-200,00;EUR
+23.07.2026;23.07.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,89 EUR 22.07.;Lebensmittel;n/a;n/a;-3,89;EUR
+22.07.2026;22.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 60,76 EUR 20.07.;Lebensmittel;n/a;n/a;-60,76;EUR
+22.07.2026;22.07.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 63,58 EUR 20.07.;Lebensmittel;n/a;n/a;-63,58;EUR
+22.07.2026;22.07.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,95 EUR 21.07.;Lebensmittel;n/a;n/a;-8,95;EUR
+22.07.2026;22.07.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 25,83 EUR 20.07.;Ausgehen;n/a;n/a;-25,83;EUR
+22.07.2026;22.07.2026;Modeladen Online GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Bestellung Kleidung 111953;Kleidung;n/a;n/a;-51,80;EUR
+21.07.2026;21.07.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 49,56 EUR 20.07.;Lebensmittel;n/a;n/a;-49,56;EUR
+20.07.2026;20.07.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Juli;Kinderbetreuung;n/a;n/a;-185,00;EUR
+18.07.2026;18.07.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 43,09 EUR 18.07.;Tanken;n/a;n/a;-43,09;EUR
+17.07.2026;17.07.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,62 EUR 16.07.;Lebensmittel;n/a;n/a;-7,62;EUR
+17.07.2026;17.07.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 17.07.;Bargeld;n/a;n/a;-100,00;EUR
+15.07.2026;15.07.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Juli;Sport;n/a;n/a;-29,90;EUR
+15.07.2026;15.07.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+14.07.2026;14.07.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 18,42 EUR 13.07.;Lebensmittel;n/a;n/a;-18,42;EUR
+13.07.2026;13.07.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,32 EUR 12.07.;Drogerie;n/a;n/a;-10,32;EUR
+12.07.2026;12.07.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Juli;Unterhaltung;n/a;n/a;-10,99;EUR
+11.07.2026;11.07.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 951693;Shopping;n/a;n/a;-43,68;EUR
+10.07.2026;10.07.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Juli;Unterhaltung;n/a;n/a;-13,99;EUR
+10.07.2026;10.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 48,06 EUR 09.07.;Lebensmittel;n/a;n/a;-48,06;EUR
+10.07.2026;10.07.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 46,11 EUR 09.07.;Lebensmittel;n/a;n/a;-46,11;EUR
+10.07.2026;10.07.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 10.07.;Bargeld;n/a;n/a;-50,00;EUR
+09.07.2026;09.07.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 35,11 EUR 09.07.;Lebensmittel;n/a;n/a;-35,11;EUR
+09.07.2026;09.07.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 15,92 EUR 09.07.;Lebensmittel;n/a;n/a;-15,92;EUR
+08.07.2026;08.07.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 36,85 EUR 06.07.;Lebensmittel;n/a;n/a;-36,85;EUR
+08.07.2026;08.07.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 28,17 EUR 07.07.;Lebensmittel;n/a;n/a;-28,17;EUR
+06.07.2026;06.07.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Juli;Versicherungen;n/a;n/a;-48,90;EUR
+06.07.2026;06.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 44,70 EUR 05.07.;Lebensmittel;n/a;n/a;-44,70;EUR
+05.07.2026;05.07.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Juli;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.07.2026;04.07.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Juli;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.07.2026;04.07.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,43 EUR 03.07.;Lebensmittel;n/a;n/a;-10,43;EUR
+04.07.2026;04.07.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,88 EUR 03.07.;Ausgehen;n/a;n/a;-9,88;EUR
+03.07.2026;03.07.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Juli;n/a;n/a;n/a;255,00;EUR
+02.07.2026;02.07.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Juli;Nebenkosten;n/a;n/a;-142,00;EUR
+02.07.2026;02.07.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 30,45 EUR 01.07.;Lebensmittel;n/a;n/a;-30,45;EUR
+01.07.2026;01.07.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Juli;Gehalt;n/a;n/a;3.456,78;EUR
+01.07.2026;01.07.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Juli Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+30.06.2026;30.06.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 50,54 EUR 29.06.;Tanken;n/a;n/a;-50,54;EUR
+29.06.2026;29.06.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 15,24 EUR 28.06.;Lebensmittel;n/a;n/a;-15,24;EUR
+29.06.2026;29.06.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,63 EUR 29.06.;Ausgehen;n/a;n/a;-4,63;EUR
+28.06.2026;28.06.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 193617;Shopping;n/a;n/a;-29,62;EUR
+27.06.2026;27.06.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 661496;Reisen;n/a;n/a;-85,51;EUR
+26.06.2026;26.06.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 27,15 EUR 24.06.;Lebensmittel;n/a;n/a;-27,15;EUR
+26.06.2026;26.06.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,40 EUR 24.06.;Ausgehen;n/a;n/a;-8,40;EUR
+26.06.2026;26.06.2026;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,48 EUR 24.06.;Ärzte & Krankenhaus;n/a;n/a;-10,48;EUR
+24.06.2026;24.06.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 44,21 EUR 24.06.;Lebensmittel;n/a;n/a;-44,21;EUR
+23.06.2026;23.06.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 84,98 EUR 22.06.;Lebensmittel;n/a;n/a;-84,98;EUR
+23.06.2026;23.06.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 54,92 EUR 22.06.;Lebensmittel;n/a;n/a;-54,92;EUR
+23.06.2026;23.06.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,76 EUR 22.06.;Ausgehen;n/a;n/a;-8,76;EUR
+20.06.2026;20.06.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Juni;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.06.2026;20.06.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,33 EUR 19.06.;Ausgehen;n/a;n/a;-7,33;EUR
+20.06.2026;20.06.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 625831;Shopping;n/a;n/a;-22,24;EUR
+17.06.2026;17.06.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,14 EUR 17.06.;Lebensmittel;n/a;n/a;-7,14;EUR
+17.06.2026;17.06.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,99 EUR 16.06.;Ausgehen;n/a;n/a;-9,99;EUR
+16.06.2026;16.06.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,86 EUR 14.06.;Lebensmittel;n/a;n/a;-9,86;EUR
+16.06.2026;16.06.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 39,31 EUR 15.06.;Lebensmittel;n/a;n/a;-39,31;EUR
+15.06.2026;15.06.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Juni;Sport;n/a;n/a;-29,90;EUR
+15.06.2026;15.06.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.06.2026;15.06.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 89,49 EUR 13.06.;Lebensmittel;n/a;n/a;-89,49;EUR
+15.06.2026;15.06.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,93 EUR 15.06.;Lebensmittel;n/a;n/a;-3,93;EUR
+12.06.2026;12.06.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Juni;Unterhaltung;n/a;n/a;-10,99;EUR
+12.06.2026;12.06.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 60,39 EUR 11.06.;Lebensmittel;n/a;n/a;-60,39;EUR
+12.06.2026;12.06.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,66 EUR 12.06.;Ausgehen;n/a;n/a;-8,66;EUR
+12.06.2026;12.06.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 12.06.;Bargeld;n/a;n/a;-100,00;EUR
+11.06.2026;11.06.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 19,86 EUR 10.06.;Lebensmittel;n/a;n/a;-19,86;EUR
+11.06.2026;11.06.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 21,09 EUR 09.06.;Drogerie;n/a;n/a;-21,09;EUR
+11.06.2026;11.06.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 86,07 EUR 10.06.;Ausgehen;n/a;n/a;-86,07;EUR
+10.06.2026;10.06.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Juni;Unterhaltung;n/a;n/a;-13,99;EUR
+10.06.2026;10.06.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,61 EUR 09.06.;Lebensmittel;n/a;n/a;-9,61;EUR
+10.06.2026;10.06.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,95 EUR 09.06.;Lebensmittel;n/a;n/a;-4,95;EUR
+06.06.2026;06.06.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Juni;Versicherungen;n/a;n/a;-48,90;EUR
+06.06.2026;06.06.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 59,25 EUR 05.06.;Lebensmittel;n/a;n/a;-59,25;EUR
+06.06.2026;06.06.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,66 EUR 05.06.;Lebensmittel;n/a;n/a;-8,66;EUR
+05.06.2026;05.06.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Juni;Internet & Telefon;n/a;n/a;-19,99;EUR
+05.06.2026;05.06.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 27,47 EUR 03.06.;Lebensmittel;n/a;n/a;-27,47;EUR
+05.06.2026;05.06.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,92 EUR 04.06.;Lebensmittel;n/a;n/a;-3,92;EUR
+04.06.2026;04.06.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Juni;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.06.2026;04.06.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 44,11 EUR 03.06.;Lebensmittel;n/a;n/a;-44,11;EUR
+03.06.2026;03.06.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Juni;n/a;n/a;n/a;255,00;EUR
+03.06.2026;03.06.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 890110;Shopping;n/a;n/a;-47,61;EUR
+02.06.2026;02.06.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Juni;Nebenkosten;n/a;n/a;-142,00;EUR
+01.06.2026;01.06.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Juni;Gehalt;n/a;n/a;3.456,78;EUR
+01.06.2026;01.06.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Juni Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.06.2026;01.06.2026;Rundfunkbeitrag;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag 06-08/2026;n/a;n/a;n/a;-55,08;EUR
+01.06.2026;01.06.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,49 EUR 30.05.;Lebensmittel;n/a;n/a;-9,49;EUR
+30.05.2026;30.05.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,22 EUR 28.05.;Ausgehen;n/a;n/a;-4,22;EUR
+30.05.2026;30.05.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 49,20 EUR 30.05.;Tanken;n/a;n/a;-49,20;EUR
+29.05.2026;29.05.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 29.05.;Bargeld;n/a;n/a;-100,00;EUR
+28.05.2026;28.05.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 49,52 EUR 27.05.;Ausgehen;n/a;n/a;-49,52;EUR
+27.05.2026;27.05.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 13,33 EUR 27.05.;Lebensmittel;n/a;n/a;-13,33;EUR
+27.05.2026;27.05.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 2,75 EUR 26.05.;Lebensmittel;n/a;n/a;-2,75;EUR
+27.05.2026;27.05.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 29,07 EUR 25.05.;Drogerie;n/a;n/a;-29,07;EUR
+23.05.2026;23.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 57,58 EUR 22.05.;Lebensmittel;n/a;n/a;-57,58;EUR
+23.05.2026;23.05.2026;Jonas Beispiel;DE02120300000000202051;BYLADEM1001;Überweisung;Anteil Urlaub Ferienwohnung;n/a;n/a;n/a;450,00;EUR
+21.05.2026;21.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,60 EUR 19.05.;Lebensmittel;n/a;n/a;-32,60;EUR
+20.05.2026;20.05.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Mai;Kinderbetreuung;n/a;n/a;-185,00;EUR
+19.05.2026;19.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 35,36 EUR 17.05.;Lebensmittel;n/a;n/a;-35,36;EUR
+19.05.2026;19.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 37,27 EUR 18.05.;Lebensmittel;n/a;n/a;-37,27;EUR
+18.05.2026;18.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 70,17 EUR 17.05.;Lebensmittel;n/a;n/a;-70,17;EUR
+18.05.2026;18.05.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 50,71 EUR 16.05.;Lebensmittel;n/a;n/a;-50,71;EUR
+18.05.2026;18.05.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 67,41 EUR 17.05.;Ausgehen;n/a;n/a;-67,41;EUR
+16.05.2026;16.05.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,19 EUR 16.05.;Lebensmittel;n/a;n/a;-8,19;EUR
+16.05.2026;16.05.2026;OBI Baumarkt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Nachbarstadt 39,15 EUR 15.05.;Haushalt;n/a;n/a;-39,15;EUR
+15.05.2026;15.05.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Mai;Sport;n/a;n/a;-29,90;EUR
+15.05.2026;15.05.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.05.2026;15.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 21,02 EUR 14.05.;Lebensmittel;n/a;n/a;-21,02;EUR
+15.05.2026;15.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 25,75 EUR 15.05.;Lebensmittel;n/a;n/a;-25,75;EUR
+14.05.2026;14.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 45,23 EUR 13.05.;Lebensmittel;n/a;n/a;-45,23;EUR
+12.05.2026;12.05.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Mai;Unterhaltung;n/a;n/a;-10,99;EUR
+12.05.2026;12.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 81,99 EUR 11.05.;Lebensmittel;n/a;n/a;-81,99;EUR
+12.05.2026;12.05.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,33 EUR 11.05.;Ausgehen;n/a;n/a;-6,33;EUR
+12.05.2026;12.05.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 689889;Shopping;n/a;n/a;-96,97;EUR
+11.05.2026;11.05.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 44,29 EUR 10.05.;Lebensmittel;n/a;n/a;-44,29;EUR
+11.05.2026;11.05.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,78 EUR 10.05.;Ausgehen;n/a;n/a;-8,78;EUR
+10.05.2026;10.05.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Mai;Unterhaltung;n/a;n/a;-13,99;EUR
+08.05.2026;08.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,83 EUR 07.05.;Lebensmittel;n/a;n/a;-32,83;EUR
+08.05.2026;08.05.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,02 EUR 07.05.;Lebensmittel;n/a;n/a;-10,02;EUR
+07.05.2026;07.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 56,46 EUR 07.05.;Lebensmittel;n/a;n/a;-56,46;EUR
+07.05.2026;07.05.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,99 EUR 05.05.;Lebensmittel;n/a;n/a;-4,99;EUR
+07.05.2026;07.05.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,06 EUR 05.05.;Ausgehen;n/a;n/a;-10,06;EUR
+06.05.2026;06.05.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Mai;Versicherungen;n/a;n/a;-48,90;EUR
+05.05.2026;05.05.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Mai;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.05.2026;04.05.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Mai;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.05.2026;04.05.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 37,38 EUR 03.05.;Lebensmittel;n/a;n/a;-37,38;EUR
+04.05.2026;04.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 56,05 EUR 03.05.;Lebensmittel;n/a;n/a;-56,05;EUR
+04.05.2026;04.05.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,07 EUR 04.05.;Ausgehen;n/a;n/a;-4,07;EUR
+04.05.2026;04.05.2026;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 34,79 EUR 04.05.;Ärzte & Krankenhaus;n/a;n/a;-34,79;EUR
+03.05.2026;03.05.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Mai;n/a;n/a;n/a;255,00;EUR
+02.05.2026;02.05.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Mai;Nebenkosten;n/a;n/a;-142,00;EUR
+02.05.2026;02.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 40,89 EUR 01.05.;Lebensmittel;n/a;n/a;-40,89;EUR
+02.05.2026;02.05.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,65 EUR 30.04.;Ausgehen;n/a;n/a;-4,65;EUR
+02.05.2026;02.05.2026;Ferienwohnung Seeblick;DE02120300000000202051;BYLADEM1001;Überweisung;Buchung 2026-117 Restzahlung;Reisen;Urlaub;n/a;-890,00;EUR
+01.05.2026;01.05.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Mai;Gehalt;n/a;n/a;3.456,78;EUR
+01.05.2026;01.05.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Mai Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.05.2026;01.05.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 58,69 EUR 30.04.;Lebensmittel;n/a;n/a;-58,69;EUR
+01.05.2026;01.05.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 36,31 EUR 01.05.;Lebensmittel;n/a;n/a;-36,31;EUR
+30.04.2026;30.04.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 34,85 EUR 29.04.;Lebensmittel;n/a;n/a;-34,85;EUR
+30.04.2026;30.04.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,68 EUR 29.04.;Lebensmittel;n/a;n/a;-7,68;EUR
+30.04.2026;30.04.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 893157;Shopping;n/a;n/a;-149,91;EUR
+28.04.2026;28.04.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 46,91 EUR 27.04.;Lebensmittel;n/a;n/a;-46,91;EUR
+27.04.2026;27.04.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 31,37 EUR 25.04.;Lebensmittel;n/a;n/a;-31,37;EUR
+27.04.2026;27.04.2026;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,29 EUR 27.04.;Ärzte & Krankenhaus;n/a;n/a;-7,29;EUR
+25.04.2026;25.04.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 77,21 EUR 23.04.;Lebensmittel;n/a;n/a;-77,21;EUR
+24.04.2026;24.04.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 24.04.;Bargeld;n/a;n/a;-50,00;EUR
+23.04.2026;23.04.2026;OBI Baumarkt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Nachbarstadt 106,66 EUR 23.04.;Haushalt;n/a;n/a;-106,66;EUR
+23.04.2026;23.04.2026;Kino Lichtspiel;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 23,83 EUR 23.04.;Freizeit;n/a;n/a;-23,83;EUR
+22.04.2026;22.04.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 36,76 EUR 22.04.;Drogerie;n/a;n/a;-36,76;EUR
+21.04.2026;21.04.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 74,68 EUR 19.04.;Lebensmittel;n/a;n/a;-74,68;EUR
+21.04.2026;21.04.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,41 EUR 21.04.;Ausgehen;n/a;n/a;-5,41;EUR
+20.04.2026;20.04.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag April;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.04.2026;20.04.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 25,92 EUR 19.04.;Lebensmittel;n/a;n/a;-25,92;EUR
+19.04.2026;19.04.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 553649;Shopping;n/a;n/a;-142,93;EUR
+18.04.2026;18.04.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 45,27 EUR 17.04.;Lebensmittel;n/a;n/a;-45,27;EUR
+18.04.2026;18.04.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 80,64 EUR 18.04.;Tanken;n/a;n/a;-80,64;EUR
+17.04.2026;17.04.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 35,83 EUR 16.04.;Lebensmittel;n/a;n/a;-35,83;EUR
+17.04.2026;17.04.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 17.04.;Bargeld;n/a;n/a;-200,00;EUR
+16.04.2026;16.04.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,76 EUR 16.04.;Drogerie;n/a;n/a;-7,76;EUR
+16.04.2026;16.04.2026;OBI Baumarkt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Nachbarstadt 14,09 EUR 14.04.;Haushalt;n/a;n/a;-14,09;EUR
+15.04.2026;15.04.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag April;Sport;n/a;n/a;-29,90;EUR
+15.04.2026;15.04.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.04.2026;15.04.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 13,08 EUR 14.04.;Drogerie;n/a;n/a;-13,08;EUR
+15.04.2026;15.04.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,87 EUR 14.04.;Ausgehen;n/a;n/a;-8,87;EUR
+14.04.2026;14.04.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 73,19 EUR 12.04.;Lebensmittel;n/a;n/a;-73,19;EUR
+12.04.2026;12.04.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium April;Unterhaltung;n/a;n/a;-10,99;EUR
+11.04.2026;11.04.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 12,22 EUR 11.04.;Lebensmittel;n/a;n/a;-12,22;EUR
+11.04.2026;11.04.2026;OBI Baumarkt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Nachbarstadt 76,97 EUR 10.04.;Haushalt;n/a;n/a;-76,97;EUR
+11.04.2026;11.04.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 966045;Shopping;n/a;n/a;-66,35;EUR
+10.04.2026;10.04.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo April;Unterhaltung;n/a;n/a;-13,99;EUR
+10.04.2026;10.04.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Jahresabrechnung Nachzahlung;n/a;n/a;n/a;-213,77;EUR
+10.04.2026;10.04.2026;Modeladen Online GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Bestellung Kleidung 782116;Kleidung;n/a;n/a;-43,30;EUR
+07.04.2026;07.04.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 38,57 EUR 06.04.;Lebensmittel;n/a;n/a;-38,57;EUR
+07.04.2026;07.04.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,29 EUR 05.04.;Ausgehen;n/a;n/a;-4,29;EUR
+06.04.2026;06.04.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht April;Versicherungen;n/a;n/a;-48,90;EUR
+06.04.2026;06.04.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 48,98 EUR 04.04.;Lebensmittel;n/a;n/a;-48,98;EUR
+05.04.2026;05.04.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung April;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.04.2026;04.04.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet April;Internet & Telefon;n/a;n/a;-39,99;EUR
+04.04.2026;04.04.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 67,02 EUR 04.04.;Tanken;n/a;n/a;-67,02;EUR
+03.04.2026;03.04.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld April;n/a;n/a;n/a;255,00;EUR
+03.04.2026;03.04.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 33,54 EUR 02.04.;Lebensmittel;n/a;n/a;-33,54;EUR
+03.04.2026;03.04.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,35 EUR 02.04.;Ausgehen;n/a;n/a;-4,35;EUR
+02.04.2026;02.04.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas April;Nebenkosten;n/a;n/a;-142,00;EUR
+01.04.2026;01.04.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt April;Gehalt;n/a;n/a;3.456,78;EUR
+01.04.2026;01.04.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete April Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.04.2026;01.04.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 22,67 EUR 01.04.;Lebensmittel;n/a;n/a;-22,67;EUR
+01.04.2026;01.04.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 26,38 EUR 30.03.;Lebensmittel;n/a;n/a;-26,38;EUR
+31.03.2026;31.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,84 EUR 31.03.;Ausgehen;n/a;n/a;-9,84;EUR
+29.03.2026;29.03.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 323545;Reisen;n/a;n/a;-51,16;EUR
+28.03.2026;28.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,84 EUR 27.03.;Lebensmittel;n/a;n/a;-32,84;EUR
+27.03.2026;27.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,85 EUR 26.03.;Ausgehen;n/a;n/a;-3,85;EUR
+25.03.2026;25.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 62,51 EUR 25.03.;Lebensmittel;n/a;n/a;-62,51;EUR
+25.03.2026;25.03.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,98 EUR 24.03.;Lebensmittel;n/a;n/a;-3,98;EUR
+24.03.2026;24.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 63,78 EUR 24.03.;Lebensmittel;n/a;n/a;-63,78;EUR
+23.03.2026;23.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 76,50 EUR 22.03.;Lebensmittel;n/a;n/a;-76,50;EUR
+23.03.2026;23.03.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,65 EUR 21.03.;Lebensmittel;n/a;n/a;-5,65;EUR
+21.03.2026;21.03.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 42,52 EUR 20.03.;Drogerie;n/a;n/a;-42,52;EUR
+20.03.2026;20.03.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag März;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.03.2026;20.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 92,96 EUR 19.03.;Lebensmittel;n/a;n/a;-92,96;EUR
+20.03.2026;20.03.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 20.03.;Bargeld;n/a;n/a;-50,00;EUR
+19.03.2026;19.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 53,09 EUR 18.03.;Lebensmittel;n/a;n/a;-53,09;EUR
+19.03.2026;19.03.2026;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 26,89 EUR 18.03.;Ärzte & Krankenhaus;n/a;n/a;-26,89;EUR
+18.03.2026;18.03.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 68,51 EUR 17.03.;Lebensmittel;n/a;n/a;-68,51;EUR
+18.03.2026;18.03.2026;OBI Baumarkt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Nachbarstadt 119,40 EUR 18.03.;Haushalt;n/a;n/a;-119,40;EUR
+18.03.2026;18.03.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Gutschrift;Erstattung Rücksendung 482913;Shopping;n/a;n/a;49,99;EUR
+17.03.2026;17.03.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,57 EUR 16.03.;Lebensmittel;n/a;n/a;-6,57;EUR
+17.03.2026;17.03.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 38,16 EUR 17.03.;Drogerie;n/a;n/a;-38,16;EUR
+17.03.2026;17.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,35 EUR 17.03.;Ausgehen;n/a;n/a;-10,35;EUR
+16.03.2026;16.03.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 32,26 EUR 15.03.;Drogerie;n/a;n/a;-32,26;EUR
+15.03.2026;15.03.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag März;Sport;n/a;n/a;-29,90;EUR
+15.03.2026;15.03.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+14.03.2026;14.03.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 59,87 EUR 13.03.;Lebensmittel;n/a;n/a;-59,87;EUR
+14.03.2026;14.03.2026;Buchhandlung Seite;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 20,76 EUR 12.03.;Freizeit;n/a;n/a;-20,76;EUR
+13.03.2026;13.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,66 EUR 12.03.;Ausgehen;n/a;n/a;-6,66;EUR
+12.03.2026;12.03.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium März;Unterhaltung;n/a;n/a;-10,99;EUR
+12.03.2026;12.03.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,72 EUR 11.03.;Lebensmittel;n/a;n/a;-4,72;EUR
+12.03.2026;12.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,36 EUR 10.03.;Ausgehen;n/a;n/a;-6,36;EUR
+11.03.2026;11.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 74,40 EUR 10.03.;Lebensmittel;n/a;n/a;-74,40;EUR
+11.03.2026;11.03.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 85,27 EUR 10.03.;Ausgehen;n/a;n/a;-85,27;EUR
+10.03.2026;10.03.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo März;Unterhaltung;n/a;n/a;-13,99;EUR
+10.03.2026;10.03.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 15,38 EUR 09.03.;Lebensmittel;n/a;n/a;-15,38;EUR
+10.03.2026;10.03.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 278974;Reisen;n/a;n/a;-56,49;EUR
+09.03.2026;09.03.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 60,89 EUR 08.03.;Lebensmittel;n/a;n/a;-60,89;EUR
+09.03.2026;09.03.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,45 EUR 09.03.;Lebensmittel;n/a;n/a;-10,45;EUR
+08.03.2026;08.03.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 344728;Reisen;n/a;n/a;-71,51;EUR
+06.03.2026;06.03.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht März;Versicherungen;n/a;n/a;-48,90;EUR
+05.03.2026;05.03.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung März;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.03.2026;04.03.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet März;Internet & Telefon;n/a;n/a;-39,99;EUR
+03.03.2026;03.03.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld März;n/a;n/a;n/a;255,00;EUR
+03.03.2026;03.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,92 EUR 02.03.;Ausgehen;n/a;n/a;-8,92;EUR
+02.03.2026;02.03.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas März;Nebenkosten;n/a;n/a;-142,00;EUR
+02.03.2026;02.03.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,99 EUR 01.03.;Ausgehen;n/a;n/a;-5,99;EUR
+01.03.2026;01.03.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt März;Gehalt;n/a;n/a;3.577,28;EUR
+01.03.2026;01.03.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete März Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.03.2026;01.03.2026;Rundfunkbeitrag;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag 03-05/2026;n/a;n/a;n/a;-55,08;EUR
+28.02.2026;28.02.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 77,34 EUR 26.02.;Lebensmittel;n/a;n/a;-77,34;EUR
+27.02.2026;27.02.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 38,73 EUR 26.02.;Lebensmittel;n/a;n/a;-38,73;EUR
+27.02.2026;27.02.2026;Trattoria Bella;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 64,80 EUR 25.02.;Ausgehen;n/a;n/a;-64,80;EUR
+27.02.2026;27.02.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 27.02.;Bargeld;n/a;n/a;-200,00;EUR
+25.02.2026;25.02.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 61,33 EUR 25.02.;Lebensmittel;n/a;n/a;-61,33;EUR
+24.02.2026;24.02.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 26,14 EUR 23.02.;Lebensmittel;n/a;n/a;-26,14;EUR
+23.02.2026;23.02.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 20,33 EUR 22.02.;Lebensmittel;n/a;n/a;-20,33;EUR
+21.02.2026;21.02.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,83 EUR 20.02.;Lebensmittel;n/a;n/a;-7,83;EUR
+20.02.2026;20.02.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Februar;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.02.2026;20.02.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 20.02.;Bargeld;n/a;n/a;-100,00;EUR
+18.02.2026;18.02.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,65 EUR 17.02.;Lebensmittel;n/a;n/a;-4,65;EUR
+18.02.2026;18.02.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 37,21 EUR 17.02.;Drogerie;n/a;n/a;-37,21;EUR
+16.02.2026;16.02.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 87,12 EUR 15.02.;Lebensmittel;n/a;n/a;-87,12;EUR
+16.02.2026;16.02.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 30,74 EUR 16.02.;Lebensmittel;n/a;n/a;-30,74;EUR
+16.02.2026;16.02.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,96 EUR 16.02.;Ausgehen;n/a;n/a;-10,96;EUR
+16.02.2026;16.02.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 755521;Shopping;n/a;n/a;-116,64;EUR
+16.02.2026;16.02.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 579074;Reisen;n/a;n/a;-78,70;EUR
+15.02.2026;15.02.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Februar;Sport;n/a;n/a;-29,90;EUR
+15.02.2026;15.02.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+13.02.2026;13.02.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,31 EUR 13.02.;Lebensmittel;n/a;n/a;-4,31;EUR
+12.02.2026;12.02.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Februar;Unterhaltung;n/a;n/a;-10,99;EUR
+12.02.2026;12.02.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,76 EUR 11.02.;Lebensmittel;n/a;n/a;-3,76;EUR
+12.02.2026;12.02.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 11,03 EUR 10.02.;Ausgehen;n/a;n/a;-11,03;EUR
+10.02.2026;10.02.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Februar;Unterhaltung;n/a;n/a;-13,99;EUR
+10.02.2026;10.02.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 13,67 EUR 09.02.;Lebensmittel;n/a;n/a;-13,67;EUR
+10.02.2026;10.02.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 21,02 EUR 09.02.;Drogerie;n/a;n/a;-21,02;EUR
+09.02.2026;09.02.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,85 EUR 08.02.;Ausgehen;n/a;n/a;-5,85;EUR
+07.02.2026;07.02.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,98 EUR 05.02.;Ausgehen;n/a;n/a;-6,98;EUR
+06.02.2026;06.02.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Februar;Versicherungen;n/a;n/a;-48,90;EUR
+06.02.2026;06.02.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 56,97 EUR 04.02.;Lebensmittel;n/a;n/a;-56,97;EUR
+06.02.2026;06.02.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,69 EUR 05.02.;Lebensmittel;n/a;n/a;-9,69;EUR
+05.02.2026;05.02.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Februar;Internet & Telefon;n/a;n/a;-19,99;EUR
+04.02.2026;04.02.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Februar;Internet & Telefon;n/a;n/a;-39,99;EUR
+03.02.2026;03.02.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Februar;n/a;n/a;n/a;255,00;EUR
+02.02.2026;02.02.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Februar;Nebenkosten;n/a;n/a;-142,00;EUR
+02.02.2026;02.02.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 55,31 EUR 01.02.;Lebensmittel;n/a;n/a;-55,31;EUR
+01.02.2026;01.02.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Februar;Gehalt;n/a;n/a;3.456,78;EUR
+01.02.2026;01.02.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Februar Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.02.2026;01.02.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 937678;Shopping;n/a;n/a;-98,52;EUR
+01.02.2026;01.02.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 116661;Reisen;n/a;n/a;-20,64;EUR
+30.01.2026;30.01.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 88,09 EUR 28.01.;Lebensmittel;n/a;n/a;-88,09;EUR
+28.01.2026;28.01.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 658650;Shopping;n/a;n/a;-67,30;EUR
+27.01.2026;27.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,04 EUR 26.01.;Lebensmittel;n/a;n/a;-10,04;EUR
+26.01.2026;26.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 9,78 EUR 25.01.;Lebensmittel;n/a;n/a;-9,78;EUR
+26.01.2026;26.01.2026;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 925284;Shopping;n/a;n/a;-45,39;EUR
+21.01.2026;21.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 2,70 EUR 20.01.;Lebensmittel;n/a;n/a;-2,70;EUR
+21.01.2026;21.01.2026;ARAL Station;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 69,11 EUR 19.01.;Tanken;n/a;n/a;-69,11;EUR
+20.01.2026;20.01.2026;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Januar;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.01.2026;20.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,39 EUR 20.01.;Lebensmittel;n/a;n/a;-4,39;EUR
+17.01.2026;17.01.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 75,15 EUR 16.01.;Lebensmittel;n/a;n/a;-75,15;EUR
+17.01.2026;17.01.2026;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 10,82 EUR 17.01.;Drogerie;n/a;n/a;-10,82;EUR
+16.01.2026;16.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,82 EUR 15.01.;Lebensmittel;n/a;n/a;-4,82;EUR
+16.01.2026;16.01.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,45 EUR 14.01.;Ausgehen;n/a;n/a;-4,45;EUR
+16.01.2026;16.01.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 266534;Reisen;n/a;n/a;-60,59;EUR
+16.01.2026;16.01.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 16.01.;Bargeld;n/a;n/a;-100,00;EUR
+15.01.2026;15.01.2026;FitWerk Studio;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Mitgliedsbeitrag Januar;Sport;n/a;n/a;-29,90;EUR
+15.01.2026;15.01.2026;Erika Beispiel;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Sparrate Tagesgeld;Umbuchung;n/a;n/a;-300,00;EUR
+15.01.2026;15.01.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Kfz-Versicherung 2026;n/a;n/a;n/a;-612,40;EUR
+15.01.2026;15.01.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 11,14 EUR 15.01.;Lebensmittel;n/a;n/a;-11,14;EUR
+15.01.2026;15.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,42 EUR 15.01.;Lebensmittel;n/a;n/a;-4,42;EUR
+15.01.2026;15.01.2026;Bahn Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Fahrkarte 909064;Reisen;n/a;n/a;-43,25;EUR
+14.01.2026;14.01.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 45,26 EUR 14.01.;Lebensmittel;n/a;n/a;-45,26;EUR
+14.01.2026;14.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 5,43 EUR 13.01.;Lebensmittel;n/a;n/a;-5,43;EUR
+12.01.2026;12.01.2026;Musikdienst Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Premium Januar;Unterhaltung;n/a;n/a;-10,99;EUR
+12.01.2026;12.01.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 3,43 EUR 11.01.;Ausgehen;n/a;n/a;-3,43;EUR
+10.01.2026;10.01.2026;Streamflix;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abo Januar;Unterhaltung;n/a;n/a;-13,99;EUR
+09.01.2026;09.01.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 42,62 EUR 08.01.;Lebensmittel;n/a;n/a;-42,62;EUR
+09.01.2026;09.01.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 57,36 EUR 09.01.;Lebensmittel;n/a;n/a;-57,36;EUR
+09.01.2026;09.01.2026;n/a;n/a;n/a;Bargeldauszahlung;GA Musterstadt 09.01.;Bargeld;n/a;n/a;-200,00;EUR
+08.01.2026;08.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,84 EUR 07.01.;Lebensmittel;n/a;n/a;-4,84;EUR
+08.01.2026;08.01.2026;Buchhandlung Seite;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 31,10 EUR 07.01.;Freizeit;n/a;n/a;-31,10;EUR
+07.01.2026;07.01.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 54,44 EUR 07.01.;Lebensmittel;n/a;n/a;-54,44;EUR
+07.01.2026;07.01.2026;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,88 EUR 07.01.;Ausgehen;n/a;n/a;-6,88;EUR
+06.01.2026;06.01.2026;Beispiel Versicherung AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Beitrag Hausrat/Haftpflicht Januar;Versicherungen;n/a;n/a;-48,90;EUR
+06.01.2026;06.01.2026;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 93,18 EUR 04.01.;Lebensmittel;n/a;n/a;-93,18;EUR
+06.01.2026;06.01.2026;ALDI SUED;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 28,14 EUR 05.01.;Lebensmittel;n/a;n/a;-28,14;EUR
+06.01.2026;06.01.2026;Baeckerei Korn;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 6,08 EUR 05.01.;Lebensmittel;n/a;n/a;-6,08;EUR
+05.01.2026;05.01.2026;Mobilfunk Muster GmbH;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Handyrechnung Januar;Internet & Telefon;n/a;n/a;-19,99;EUR
+05.01.2026;05.01.2026;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 15,96 EUR 05.01.;Ärzte & Krankenhaus;n/a;n/a;-15,96;EUR
+04.01.2026;04.01.2026;Telekom Beispiel AG;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Rechnung Internet Januar;Internet & Telefon;n/a;n/a;-39,99;EUR
+03.01.2026;03.01.2026;Familienkasse;DE02120300000000202051;BYLADEM1001;Gutschrift;Kindergeld Januar;n/a;n/a;n/a;255,00;EUR
+02.01.2026;02.01.2026;Stadtwerke Musterstadt;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Abschlag Strom/Gas Januar;Nebenkosten;n/a;n/a;-142,00;EUR
+01.01.2026;01.01.2026;Beispiel Arbeitgeber GmbH;DE02120300000000202051;BYLADEM1001;Gehalt/Rente;Gehalt Januar;Gehalt;n/a;n/a;3.456,78;EUR
+01.01.2026;01.01.2026;Hausverwaltung Muster;DE02120300000000202051;BYLADEM1001;Dauerauftrag;Miete Januar Musterstraße 1;Miete;n/a;n/a;-1.250,00;EUR
+01.01.2026;01.01.2026;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 43,14 EUR 31.12.;Lebensmittel;n/a;n/a;-43,14;EUR
+31.12.2025;31.12.2025;Apotheke am Markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 8,50 EUR 29.12.;Ärzte & Krankenhaus;n/a;n/a;-8,50;EUR
+30.12.2025;30.12.2025;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 51,59 EUR 30.12.;Lebensmittel;n/a;n/a;-51,59;EUR
+29.12.2025;29.12.2025;dm-drogerie markt;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 38,96 EUR 29.12.;Drogerie;n/a;n/a;-38,96;EUR
+27.12.2025;27.12.2025;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 56,05 EUR 26.12.;Lebensmittel;n/a;n/a;-56,05;EUR
+26.12.2025;26.12.2025;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 7,53 EUR 26.12.;Ausgehen;n/a;n/a;-7,53;EUR
+25.12.2025;25.12.2025;REWE Markt GmbH;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 89,99 EUR 23.12.;Lebensmittel;n/a;n/a;-89,99;EUR
+25.12.2025;25.12.2025;EDEKA Mueller;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 14,17 EUR 23.12.;Lebensmittel;n/a;n/a;-14,17;EUR
+21.12.2025;21.12.2025;Versandhaus Beispiel;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Online-Bestellung 372474;Shopping;n/a;n/a;-73,21;EUR
+20.12.2025;20.12.2025;Kita Sonnenschein e.V.;DE02120300000000202051;BYLADEM1001;Lastschrift (Einzugsermächtigung);Betreuungsbeitrag Dezember;Kinderbetreuung;n/a;n/a;-185,00;EUR
+20.12.2025;20.12.2025;Café Muster;XXXX;XXXX;Lastschrift (Einzugsermächtigung);VISA XXX Musterstadt 4,47 EUR 19.12.;Ausgehen;n/a;n/a;-4,47;EUR

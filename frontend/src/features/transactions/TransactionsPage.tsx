@@ -1,0 +1,192 @@
+import { useCallback, useState } from 'react'
+import { ApiError } from '../../api/client'
+import { useCategories } from '../categories/api'
+import {
+  fetchRuleSuggestion,
+  useCounterpartyGroups,
+  useTransactions,
+  type CounterpartyGroup,
+  type Transaction,
+} from './api'
+import { CounterpartyGroups } from './CounterpartyGroups'
+import { FilterBar } from './FilterBar'
+import type { TransactionFilter, TransactionMode } from './filter'
+import { RulePanel, type RuleDraftInput } from './RulePanel'
+import { TransactionTable } from './TransactionTable'
+
+interface TransactionsPageProps {
+  initialFilter?: TransactionFilter
+  initialMode?: TransactionMode
+}
+
+function TransactionList({
+  filter,
+  categories,
+  onCreateRule,
+}: {
+  filter: TransactionFilter
+  categories: Parameters<typeof TransactionTable>[0]['categories']
+  onCreateRule: (transaction: Transaction) => void
+}) {
+  const [page, setPage] = useState(0)
+  const transactions = useTransactions(filter, page)
+
+  if (transactions.isPending) {
+    return <p>Lade Umsätze …</p>
+  }
+  if (transactions.isError) {
+    return <p role="alert">{transactions.error.message}</p>
+  }
+  return (
+    <TransactionTable
+      items={transactions.data.items}
+      total={transactions.data.total}
+      page={page}
+      categories={categories}
+      onPageChange={setPage}
+      onCreateRule={onCreateRule}
+    />
+  )
+}
+
+function GroupList({
+  filter,
+  onShow,
+  onCreateRule,
+}: {
+  filter: TransactionFilter
+  onShow: (counterparty: string) => void
+  onCreateRule: (group: CounterpartyGroup) => void
+}) {
+  const groups = useCounterpartyGroups(filter)
+  if (groups.isPending) {
+    return <p>Lade Gruppen …</p>
+  }
+  if (groups.isError) {
+    return <p role="alert">{groups.error.message}</p>
+  }
+  return <CounterpartyGroups groups={groups.data} onShow={onShow} onCreateRule={onCreateRule} />
+}
+
+export function TransactionsPage({ initialFilter = {}, initialMode = 'list' }: TransactionsPageProps) {
+  const [filter, setFilter] = useState<TransactionFilter>(initialFilter)
+  const [mode, setMode] = useState<TransactionMode>(initialMode)
+  const [ruleDraft, setRuleDraft] = useState<RuleDraftInput | null>(null)
+  const [ruleError, setRuleError] = useState<string | null>(null)
+  const categories = useCategories()
+  const changeFilter = useCallback((next: TransactionFilter) => {
+    setFilter(next)
+  }, [])
+
+  async function ruleFromTransaction(transaction: Transaction) {
+    setRuleError(null)
+    try {
+      setRuleDraft(await fetchRuleSuggestion(transaction.id))
+    } catch (error) {
+      setRuleError(error instanceof ApiError ? error.message : 'Vorschlag nicht möglich.')
+    }
+  }
+
+  function ruleFromGroup(group: CounterpartyGroup) {
+    setRuleError(null)
+    setRuleDraft({
+      name: group.counterparty,
+      category_id: null,
+      priority: 100,
+      active: true,
+      conditions: [{ field: 'counterparty', operator: 'equals', value: group.counterparty }],
+    })
+  }
+
+  if (categories.isPending) {
+    return <p>Lade …</p>
+  }
+  if (categories.isError) {
+    return <p role="alert">{categories.error.message}</p>
+  }
+
+  // Lists restart (page 1, no selection) whenever the filter changes.
+  const listKey = JSON.stringify(filter)
+
+  return (
+    <div className="page page--wide">
+      <h1>Umsätze</h1>
+
+      <div className="toolbar">
+        <FilterBar filter={filter} categories={categories.data} onChange={changeFilter} />
+        <div className="segmented" role="group" aria-label="Darstellung">
+          <button
+            type="button"
+            aria-pressed={mode === 'list'}
+            onClick={() => {
+              setMode('list')
+            }}
+          >
+            Liste
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === 'groups'}
+            onClick={() => {
+              setMode('groups')
+            }}
+          >
+            Nach Gegenpartei
+          </button>
+        </div>
+      </div>
+
+      {filter.counterparty !== undefined && (
+        <p className="chip">
+          Gegenpartei: <strong>{filter.counterparty || '(ohne)'}</strong>{' '}
+          <button
+            type="button"
+            className="link"
+            aria-label="Gegenpartei-Filter entfernen"
+            onClick={() => {
+              setFilter({ ...filter, counterparty: undefined })
+            }}
+          >
+            ✕
+          </button>
+        </p>
+      )}
+
+      {ruleError !== null && (
+        <p role="alert" className="notice notice--error">
+          {ruleError}
+        </p>
+      )}
+      {ruleDraft !== null && (
+        <RulePanel
+          key={JSON.stringify(ruleDraft)}
+          initial={ruleDraft}
+          categories={categories.data}
+          onClose={() => {
+            setRuleDraft(null)
+          }}
+        />
+      )}
+
+      {mode === 'list' ? (
+        <TransactionList
+          key={listKey}
+          filter={filter}
+          categories={categories.data}
+          onCreateRule={(transaction) => {
+            void ruleFromTransaction(transaction)
+          }}
+        />
+      ) : (
+        <GroupList
+          filter={filter}
+          onShow={(counterparty) => {
+            setFilter({ ...filter, counterparty })
+            setMode('list')
+          }}
+          onCreateRule={ruleFromGroup}
+        />
+      )}
+    </div>
+  )
+}
