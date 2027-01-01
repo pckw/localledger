@@ -19,6 +19,8 @@ interface TransactionTableProps {
   categories: readonly Category[]
   onPageChange: (page: number) => void
   onCreateRule: (transaction: Transaction) => void
+  /** Called with the transaction as it was before its category was chosen by hand. */
+  onCategorized: (previous: Transaction, categoryId: number | null) => void
 }
 
 function BulkBar({
@@ -93,6 +95,7 @@ export function TransactionTable({
   categories,
   onPageChange,
   onCreateRule,
+  onCategorized,
 }: TransactionTableProps) {
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set())
   const [splitId, setSplitId] = useState<number | null>(null)
@@ -193,7 +196,16 @@ export function TransactionTable({
                     categories={categories}
                     disabled={setCategory.isPending}
                     onChange={(category) => {
-                      setCategory.mutate({ id: transaction.id, category })
+                      setCategory.mutate(
+                        { id: transaction.id, category },
+                        {
+                          onSuccess: () => {
+                            if (category !== 'auto') {
+                              onCategorized(transaction, category)
+                            }
+                          },
+                        },
+                      )
                     }}
                   />
                 </td>

@@ -125,6 +125,15 @@ select {
   font-weight: 600;
 }
 
+.shell__header nav button.nav-count {
+  align-self: center;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+}
+
 .account {
   margin: 0 0 0 auto;
   color: var(--muted);
@@ -367,6 +376,10 @@ button.link {
   gap: 0.75rem;
 }
 
+.filter-bar > button {
+  align-self: flex-end;
+}
+
 .filter-bar label,
 .form-row {
   display: flex;
@@ -427,6 +440,62 @@ button.link {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* Stays in view at the right edge, however far the page is scrolled. */
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 2;
+  width: min(32rem, 100vw);
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -4px 0 16px rgb(0 0 0 / 15%);
+}
+
+.drawer .panel {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+/* Confirms an assignment; at the lower edge of the window, but never over the end of the page. */
+.toast {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+
+.toast button {
+  padding: 0.2rem 0.7rem;
+}
+
+button.toast__close {
+  border-color: transparent;
+}
+
+/* Result of an action on a long list: visible without scrolling back up. */
+.status-message {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   padding: 0.6rem 1rem;
   border: 1px solid var(--accent);
   border-radius: 8px;
@@ -605,24 +674,6 @@ button.badge--removable:hover {
 .report tfoot td {
   border-bottom: none;
   font-weight: 600;
-}
-
-.change {
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.change--good {
-  color: var(--income);
-}
-
-.change--bad {
-  color: var(--expense);
-}
-
-.figures dd.note {
-  font-size: 0.8rem;
-  font-weight: 400;
 }
 
 .tabs {

@@ -56,6 +56,22 @@ class RuleTestResult:
     sample_transaction_ids: list[int]
 
 
+@dataclass(frozen=True)
+class PreviousCategory:
+    """Automatic category of a transaction before a rule took it over."""
+
+    transaction_id: int
+    category_id: int | None
+    rule_id: int | None
+
+
+@dataclass(frozen=True)
+class AppliedRule:
+    rule: Rule
+    #: One entry per transaction the new rule took over, to undo it.
+    previous: list[PreviousCategory]
+
+
 def categorize(
     session: Session,
     account_id: int | None = None,
@@ -147,6 +163,56 @@ def create_rule(session: Session, draft: RuleDraft) -> Rule:
     session.add(rule)
     session.flush()
     return rule
+
+
+def create_and_apply_rule(session: Session, draft: RuleDraft) -> AppliedRule:
+    """Create a rule, apply all rules and remember what the new one changed."""
+    before = {
+        t.id: PreviousCategory(t.id, t.category_id, t.rule_id)
+        for t in repo.transactions(session, include_manual=False)
+    }
+    rule = create_rule(session, draft)
+    categorize(session)
+    taken_over = session.scalars(
+        select(TransactionModel.id)
+        .where(TransactionModel.rule_id == rule.id)
+        .order_by(TransactionModel.id)
+    )
+    return AppliedRule(rule, [before[transaction_id] for transaction_id in taken_over])
+
+
+def revert_rule(session: Session, rule_id: int, previous: Sequence[PreviousCategory]) -> int:
+    """Undo ``create_and_apply_rule``: delete the rule and restore the categories.
+
+    Only transactions the rule still categorizes are restored, so later changes
+    by hand stay. Returns the number of restored transactions.
+    """
+    owned = {
+        t.id: t
+        for t in session.scalars(
+            select(TransactionModel).where(TransactionModel.rule_id == rule_id)
+        )
+    }
+    delete_rule(session, rule_id)
+    restored = 0
+    for state in previous:
+        transaction = owned.get(state.transaction_id)
+        if transaction is None:
+            continue
+        # The former category or rule may have been deleted in the meantime.
+        category = session.get(Category, state.category_id) if state.category_id else None
+        rule = session.get(Rule, state.rule_id) if state.rule_id else None
+        transaction.category_id = category.id if category is not None else None
+        transaction.rule_id = rule.id if rule is not None and category is not None else None
+        if category is None:
+            transaction.category_source = CategorySource.NONE
+        elif transaction.rule_id is None:
+            transaction.category_source = CategorySource.KEPT
+        else:
+            transaction.category_source = CategorySource.RULE
+        restored += 1
+    session.flush()
+    return restored
 
 
 def update_rule(session: Session, rule_id: int, draft: RuleDraft) -> Rule:

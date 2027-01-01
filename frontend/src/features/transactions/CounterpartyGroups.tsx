@@ -1,14 +1,27 @@
 import { formatCents, formatCount, formatDate } from '../../components/format'
+import { CategoryOptions } from '../categories/CategoryOptions'
+import type { Category } from '../categories/api'
 import type { CounterpartyGroup } from './api'
 
 interface CounterpartyGroupsProps {
   groups: readonly CounterpartyGroup[]
+  categories: readonly Category[]
+  /** While an assignment is being saved. */
+  disabled: boolean
+  onAssign: (group: CounterpartyGroup, categoryId: number) => void
   onShow: (counterparty: string) => void
   onCreateRule: (group: CounterpartyGroup) => void
 }
 
 /** Transactions grouped by counterparty, most frequent first (for the initial categorization). */
-export function CounterpartyGroups({ groups, onShow, onCreateRule }: CounterpartyGroupsProps) {
+export function CounterpartyGroups({
+  groups,
+  categories,
+  disabled,
+  onAssign,
+  onShow,
+  onCreateRule,
+}: CounterpartyGroupsProps) {
   if (groups.length === 0) {
     return <p>Keine Umsätze für diesen Filter.</p>
   }
@@ -27,6 +40,7 @@ export function CounterpartyGroups({ groups, onShow, onCreateRule }: Counterpart
             Summe
           </th>
           <th scope="col">Zeitraum</th>
+          <th scope="col">Kategorie</th>
           <th scope="col">
             <span className="visually-hidden">Aktionen</span>
           </th>
@@ -43,6 +57,24 @@ export function CounterpartyGroups({ groups, onShow, onCreateRule }: Counterpart
             </td>
             <td>
               {formatDate(group.first_date)} bis {formatDate(group.last_date)}
+            </td>
+            <td>
+              {/* A choice creates a rule, which needs a counterparty and something to assign. */}
+              {group.counterparty !== '' && group.uncategorized_count > 0 && (
+                <select
+                  aria-label={`Kategorie für alle Umsätze von ${group.counterparty}`}
+                  value=""
+                  disabled={disabled}
+                  onChange={(event) => {
+                    onAssign(group, Number(event.target.value))
+                  }}
+                >
+                  <option value="" disabled>
+                    Kategorie wählen …
+                  </option>
+                  <CategoryOptions categories={categories} />
+                </select>
+              )}
             </td>
             <td>
               <div className="row-actions">

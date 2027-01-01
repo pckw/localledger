@@ -16,32 +16,21 @@ class ReportRowOut(ApiModel):
     total_cents: int
     count: int
     share: float
-    previous_cents: int
-    previous_year_cents: int
     direct_cents: int
     children: list["ReportRowOut"]
 
 
-class SectionTotalsOut(ApiModel):
-    current: int
-    previous: int
-    previous_year: int
-
-
 class CategoryReportOut(ApiModel):
     period: PeriodOut
-    previous_period: PeriodOut
-    previous_year_period: PeriodOut
     include_transfers: bool
     income_cents: int
     expense_cents: int
+    #: 0 unless transfers are included.
+    transfer_cents: int
     balance_cents: int
     expenses: list[ReportRowOut]
     income: list[ReportRowOut]
     transfers: list[ReportRowOut]
-    expense_totals: SectionTotalsOut
-    income_totals: SectionTotalsOut
-    transfer_totals: SectionTotalsOut
 
 
 class MainCategoryAmountOut(ApiModel):

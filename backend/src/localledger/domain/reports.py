@@ -57,18 +57,9 @@ class ReportRow:
     count: int
     #: Share of the section total (0..1), by absolute values.
     share: float
-    previous_cents: int
-    previous_year_cents: int
     #: Part booked on the main category itself (not on a subcategory).
     direct_cents: int = 0
     children: list["ReportRow"] = field(default_factory=list)
-
-
-@dataclass
-class SectionTotals:
-    current: int
-    previous: int
-    previous_year: int
 
 
 @dataclass
@@ -77,16 +68,15 @@ class CategoryReport:
     income: list[ReportRow]
     #: Only filled when transfers are included.
     transfers: list[ReportRow]
-    expense_totals: SectionTotals
-    income_totals: SectionTotals
-    transfer_totals: SectionTotals
+    #: Net sums of the sections.
+    expense_cents: int
+    income_cents: int
+    transfer_cents: int
 
     @property
     def balance_cents(self) -> int:
         """Net result of the period (transfers count only when included)."""
-        return (
-            self.income_totals.current + self.expense_totals.current + self.transfer_totals.current
-        )
+        return self.income_cents + self.expense_cents + self.transfer_cents
 
 
 # Key of an amount bucket: (section, category id or None for uncategorized).
@@ -124,19 +114,10 @@ def _share(part: int, whole: int) -> float:
 def build_section(
     section: CategoryKind,
     categories: Mapping[int, CategoryInfo],
-    current: Mapping[_Key, Amount],
-    previous: Mapping[_Key, Amount],
-    previous_year: Mapping[_Key, Amount],
-) -> tuple[list[ReportRow], SectionTotals]:
-    """Rows of one section: main categories with their subcategories."""
-
-    def amount(source: Mapping[_Key, Amount], category_id: int | None) -> Amount:
-        return source.get((section, category_id), Amount())
-
-    def total(source: Mapping[_Key, Amount]) -> int:
-        return sum(a.total_cents for (s, _), a in source.items() if s is section)
-
-    totals = SectionTotals(total(current), total(previous), total(previous_year))
+    amounts: Mapping[_Key, Amount],
+) -> tuple[list[ReportRow], int]:
+    """Rows of one section (main categories with their subcategories) and its total."""
+    section_cents = sum(a.total_cents for (s, _), a in amounts.items() if s is section)
     children_of: dict[int, list[CategoryInfo]] = defaultdict(list)
     for category in categories.values():
         if category.parent_id is not None and category.parent_id in categories:
@@ -144,21 +125,16 @@ def build_section(
     sort_orders: dict[int | None, int] = {c.id: c.sort_order for c in categories.values()}
 
     def leaf_row(category_id: int | None, name: str, color: str | None) -> ReportRow:
-        now = amount(current, category_id)
+        amount = amounts.get((section, category_id), Amount())
         return ReportRow(
             category_id=category_id,
             name=name,
             color=color,
-            total_cents=now.total_cents,
-            count=now.count,
-            share=_share(now.total_cents, totals.current),
-            previous_cents=amount(previous, category_id).total_cents,
-            previous_year_cents=amount(previous_year, category_id).total_cents,
-            direct_cents=now.total_cents,
+            total_cents=amount.total_cents,
+            count=amount.count,
+            share=_share(amount.total_cents, section_cents),
+            direct_cents=amount.total_cents,
         )
-
-    def has_data(row: ReportRow) -> bool:
-        return bool(row.count or row.previous_cents or row.previous_year_cents)
 
     rows: list[ReportRow] = []
     for category in categories.values():
@@ -174,49 +150,45 @@ def build_section(
             if child.kind is section
         ]
         row.children = sorted(
-            (child for child in children if has_data(child)),
+            (child for child in children if child.count),
             key=lambda r: _sort_key(r, sort_orders),
         )
         for child in row.children:
             row.total_cents += child.total_cents
             row.count += child.count
-            row.previous_cents += child.previous_cents
-            row.previous_year_cents += child.previous_year_cents
-        row.share = _share(row.total_cents, totals.current)
-        if has_data(row):
+        row.share = _share(row.total_cents, section_cents)
+        if row.count:
             rows.append(row)
 
     if section is not CategoryKind.TRANSFER:
         uncategorized = leaf_row(None, UNCATEGORIZED_NAME, None)
-        if has_data(uncategorized):
+        if uncategorized.count:
             rows.append(uncategorized)
 
     rows.sort(key=lambda r: _sort_key(r, sort_orders))
-    return rows, totals
+    return rows, section_cents
 
 
 def build_category_report(
     categories: Sequence[CategoryInfo],
-    current: Iterable[AmountSum],
-    previous: Iterable[AmountSum],
-    previous_year: Iterable[AmountSum],
+    sums: Iterable[AmountSum],
     include_transfers: bool = False,
 ) -> CategoryReport:
     by_id = {category.id: category for category in categories}
-    buckets = [bucket_sums(by_id, sums) for sums in (current, previous, previous_year)]
-    expenses, expense_totals = build_section(CategoryKind.EXPENSE, by_id, *buckets)
-    income, income_totals = build_section(CategoryKind.INCOME, by_id, *buckets)
+    amounts = bucket_sums(by_id, sums)
+    expenses, expense_cents = build_section(CategoryKind.EXPENSE, by_id, amounts)
+    income, income_cents = build_section(CategoryKind.INCOME, by_id, amounts)
     if include_transfers:
-        transfers, transfer_totals = build_section(CategoryKind.TRANSFER, by_id, *buckets)
+        transfers, transfer_cents = build_section(CategoryKind.TRANSFER, by_id, amounts)
     else:
-        transfers, transfer_totals = [], SectionTotals(0, 0, 0)
+        transfers, transfer_cents = [], 0
     return CategoryReport(
         expenses=expenses,
         income=income,
         transfers=transfers,
-        expense_totals=expense_totals,
-        income_totals=income_totals,
-        transfer_totals=transfer_totals,
+        expense_cents=expense_cents,
+        income_cents=income_cents,
+        transfer_cents=transfer_cents,
     )
 
 

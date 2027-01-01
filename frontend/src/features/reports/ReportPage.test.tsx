@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { Schemas } from '../../api/types'
 import { mockApi } from '../../test/fetchMock'
@@ -49,8 +49,6 @@ function row(overrides: Partial<Schemas['ReportRowOut']>): Schemas['ReportRowOut
     total_cents: -125000,
     count: 1,
     share: 0.9,
-    previous_cents: -125000,
-    previous_year_cents: -120000,
     direct_cents: 0,
     children: [],
     ...overrides,
@@ -60,15 +58,14 @@ function row(overrides: Partial<Schemas['ReportRowOut']>): Schemas['ReportRowOut
 function report(from: string, to: string): Schemas['CategoryReportOut'] {
   return {
     period: { start: from, end: to },
-    previous_period: { start: '2026-11-01', end: '2026-11-30' },
-    previous_year_period: { start: '2025-12-01', end: '2025-12-31' },
     include_transfers: false,
     income_cents: 345678,
     expense_cents: -132317,
+    transfer_cents: 0,
     balance_cents: 213361,
     expenses: [
       row({
-        children: [row({ category_id: 9, name: 'Miete', previous_cents: -100000 })],
+        children: [row({ category_id: 9, name: 'Miete' })],
       }),
       row({
         category_id: null,
@@ -76,15 +73,10 @@ function report(from: string, to: string): Schemas['CategoryReportOut'] {
         total_cents: -7317,
         count: 3,
         share: 0.1,
-        previous_cents: 0,
-        previous_year_cents: 0,
       }),
     ],
     income: [row({ category_id: 7, name: 'Einnahmen', total_cents: 345678, share: 1 })],
     transfers: [],
-    expense_totals: { current: -132317, previous: -125000, previous_year: -120000 },
-    income_totals: { current: 345678, previous: 345678, previous_year: 300000 },
-    transfer_totals: { current: 0, previous: 0, previous_year: 0 },
   }
 }
 
@@ -112,8 +104,8 @@ describe('ReportPage', () => {
     expect(await screen.findByText('Dezember 2026')).toBeDefined()
     const expenses = await screen.findByRole('region', { name: 'Ausgaben' })
     expect(within(expenses).getAllByText(/^-1\.250,00\s€$/, { selector: 'td' }).length).toBeGreaterThan(0)
-    // Uncategorized expenses are new compared to the previous period and year.
-    expect(within(expenses).getAllByText(/^0,00\s€ \(neu\)$/)).toHaveLength(2)
+    // No comparison with other periods.
+    expect(screen.queryByText(/Vorzeitraum|Vorjahr/)).toBeNull()
 
     // Expand the main category.
     fireEvent.click(within(expenses).getByRole('button', { name: 'Wohnen aufklappen' }))
@@ -147,7 +139,7 @@ describe('ReportPage', () => {
         ...report('2026-10-01', '2026-12-31'),
         include_transfers: true,
         transfers: [row({ category_id: 8, name: 'Umbuchungen', total_cents: -50000 })],
-        transfer_totals: { current: -50000, previous: 0, previous_year: 0 },
+        transfer_cents: -50000,
       }),
     })
 
@@ -279,11 +271,10 @@ describe('ReportPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Kumuliert' }))
     expect(await screen.findByText(/Aufsummiert seit Jahresbeginn/)).toBeDefined()
     expect(incomeValues()).toEqual(['6.913,56 €', '3.456,78 €', '6.913,56 €'])
-    expect(screen.queryByRole('columnheader', { name: 'Vorzeitraum' })).toBeNull()
 
     const expenses = screen.getByRole('region', { name: 'Ausgaben' })
     for (const tableRow of within(expenses).getAllByRole('row')) {
-      expect(tableRow.children).toHaveLength(6)
+      expect(tableRow.children).toHaveLength(5)
     }
     fireEvent.click(within(expenses).getByRole('button', { name: 'Wohnen' }))
     expect(navigate).toHaveBeenCalledWith({
@@ -293,7 +284,9 @@ describe('ReportPage', () => {
     })
 
     fireEvent.click(screen.getByRole('button', { name: 'Zeitraum' }))
-    expect(await screen.findAllByRole('columnheader', { name: 'Vorzeitraum' })).toHaveLength(2)
+    await waitFor(() => {
+      expect(screen.queryByText(/Aufsummiert seit Jahresbeginn/)).toBeNull()
+    })
     expect(incomeValues()).toEqual(['3.456,78 €', '3.456,78 €', '3.456,78 €'])
   })
 

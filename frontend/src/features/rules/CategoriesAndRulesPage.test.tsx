@@ -75,6 +75,22 @@ const base = {
 }
 
 describe('CategoriesAndRulesPage', () => {
+  it('öffnet das Regel-Formular als Seitenleiste und gibt den Fokus zurück', async () => {
+    mockApi(base)
+    renderWithClient(<CategoriesAndRulesPage />)
+    const edit = (await screen.findAllByRole('button', { name: 'Bearbeiten' }))[1]
+    edit.focus()
+    fireEvent.click(edit)
+
+    const drawer = screen.getByRole('dialog', { name: 'Regel „Kino“ bearbeiten' })
+    const name = within(drawer).getByLabelText('Name')
+    expect(document.activeElement).toBe(name)
+
+    fireEvent.keyDown(name, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(edit)
+  })
+
   it('zeigt Regeln in Reihenfolge und verschiebt sie', async () => {
     const { calls } = mockApi({
       ...base,

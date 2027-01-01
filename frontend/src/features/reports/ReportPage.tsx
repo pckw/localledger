@@ -3,7 +3,6 @@ import { useNavigation } from '../../app/navigation'
 import { formatCents } from '../../components/format'
 import type { TransactionFilter } from '../transactions/filter'
 import { useCategoryReport, useNewestBookingDate, type ReportRow } from './api'
-import { describeChange } from './change'
 import { CategorySection, type Section } from './CategorySection'
 import { PeriodPicker } from './PeriodPicker'
 import { periodContaining, rangeLabel, yearToDate, type ReportPeriod } from './period'
@@ -17,24 +16,11 @@ function today(): string {
   return `${String(now.getFullYear())}-${month}-${day}`
 }
 
-function Figure({
-  label,
-  cents,
-  comparison,
-  previousCents,
-  className = '',
-}: {
-  label: string
-  cents: number
-  comparison: string
-  previousCents: number
-  className?: string
-}) {
+function Figure({ label, cents, className }: { label: string; cents: number; className: string }) {
   return (
     <div>
       <dt>{label}</dt>
       <dd className={className}>{formatCents(cents)}</dd>
-      <dd className="note">{comparison}: {describeChange(cents, previousCents).text}</dd>
     </div>
   )
 }
@@ -45,15 +31,13 @@ const VIEWS: [boolean, string][] = [
 ]
 
 function Report({ initialPeriod }: { initialPeriod: ReportPeriod }) {
-  const [period, setPeriod] = useState(initialPeriod)
+  // Until the user picks a period, the report follows the newest transaction.
+  const [chosen, setPeriod] = useState<ReportPeriod | null>(null)
+  const period = chosen ?? initialPeriod
   const [includeTransfers, setIncludeTransfers] = useState(false)
   const [cumulative, setCumulative] = useState(false)
   const range = cumulative ? yearToDate(period) : period
   const report = useCategoryReport(range.from, range.to, includeTransfers)
-  // Running totals are compared with the same months of the previous year; the
-  // days just before January 1st would not be a meaningful comparison.
-  const comparison = cumulative ? 'Vorjahr' : 'Vorzeitraum'
-  const compared = cumulative ? 'previous_year' : 'previous'
   const { navigate } = useNavigation()
 
   function drillDown(row: ReportRow, section: Section) {
@@ -102,51 +86,20 @@ function Report({ initialPeriod }: { initialPeriod: ReportPeriod }) {
       {report.isError && <p role="alert">{report.error.message}</p>}
       {report.isSuccess && (
         <>
-          <p className="hint">
-            {cumulative ? (
-              <>
-                Aufsummiert seit Jahresbeginn:{' '}
-                {rangeLabel(report.data.period.start, report.data.period.end)}. Vergleich mit{' '}
-              </>
-            ) : (
-              <>
-                Vergleich mit{' '}
-                {rangeLabel(report.data.previous_period.start, report.data.previous_period.end)}{' '}
-                (Vorzeitraum) und{' '}
-              </>
-            )}
-            {rangeLabel(report.data.previous_year_period.start, report.data.previous_year_period.end)}{' '}
-            (Vorjahr).
-          </p>
+          {cumulative && (
+            <p className="hint">
+              Aufsummiert seit Jahresbeginn:{' '}
+              {rangeLabel(report.data.period.start, report.data.period.end)}.
+            </p>
+          )}
           <dl className="figures panel">
+            <Figure label="Einnahmen" cents={report.data.income_cents} className="income" />
+            <Figure label="Ausgaben" cents={report.data.expense_cents} className="expense" />
             <Figure
-              label="Einnahmen"
-              cents={report.data.income_cents}
-              comparison={comparison}
-              previousCents={report.data.income_totals[compared]}
-              className="income"
+              label="Saldo"
+              cents={report.data.balance_cents}
+              className={report.data.balance_cents < 0 ? 'expense' : 'income'}
             />
-            <Figure
-              label="Ausgaben"
-              cents={report.data.expense_cents}
-              comparison={comparison}
-              previousCents={report.data.expense_totals[compared]}
-              className="expense"
-            />
-            <div>
-              <dt>Saldo</dt>
-              <dd className={report.data.balance_cents < 0 ? 'expense' : 'income'}>
-                {formatCents(report.data.balance_cents)}
-              </dd>
-              <dd className="note">
-                {comparison}:{' '}
-                {formatCents(
-                  report.data.income_totals[compared] +
-                    report.data.expense_totals[compared] +
-                    (report.data.include_transfers ? report.data.transfer_totals[compared] : 0),
-                )}
-              </dd>
-            </div>
           </dl>
         </>
       )}
@@ -163,16 +116,14 @@ function Report({ initialPeriod }: { initialPeriod: ReportPeriod }) {
             title="Ausgaben"
             section="expense"
             rows={report.data.expenses}
-            totals={report.data.expense_totals}
-            showPrevious={!cumulative}
+            totalCents={report.data.expense_cents}
             onDrillDown={drillDown}
           />
           <CategorySection
             title="Einnahmen"
             section="income"
             rows={report.data.income}
-            totals={report.data.income_totals}
-            showPrevious={!cumulative}
+            totalCents={report.data.income_cents}
             onDrillDown={drillDown}
           />
           {report.data.include_transfers && (
@@ -180,8 +131,7 @@ function Report({ initialPeriod }: { initialPeriod: ReportPeriod }) {
               title="Umbuchungen"
               section="transfer"
               rows={report.data.transfers}
-              totals={report.data.transfer_totals}
-              showPrevious={!cumulative}
+              totalCents={report.data.transfer_cents}
               onDrillDown={drillDown}
             />
           )}

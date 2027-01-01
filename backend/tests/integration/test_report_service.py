@@ -68,11 +68,11 @@ def book(session: Session) -> Book:
     b.add(date(2026, 12, 20), -50000, "Umbuchungen")
     b.add(date(2026, 12, 24), -1, None)
     b.add(date(2026, 12, 31), 899, None)
-    # November 2026 (previous period)
+    # November 2026
     b.add(date(2026, 11, 1), 345678, "Gehalt")
     b.add(date(2026, 11, 1), -125000, "Miete")
     b.add(date(2026, 11, 5), -10001, "Lebensmittel")
-    # December 2025 (previous year)
+    # December 2025
     b.add(date(2025, 12, 2), -9999, "Lebensmittel")
     b.add(date(2025, 12, 2), 300000, "Gehalt")
     b.flush()
@@ -85,8 +85,6 @@ def test_category_report_for_a_month(session: Session, book: Book) -> None:
     assert result.income_cents == 345678 + 899
     assert result.expense_cents == -125000 - 3617 - 8243 + 499 - 1299 - 1
     assert result.balance_cents == 345678 + 899 - 125000 - 3617 - 8243 + 499 - 1299 - 1
-    assert result.previous_period == month_period(2026, 11)
-    assert result.previous_year_period == month_period(2025, 12)
 
     report = result.report
     assert [r.name for r in report.expenses] == [
@@ -97,11 +95,7 @@ def test_category_report_for_a_month(session: Session, book: Book) -> None:
     ]
     living = report.expenses[1]
     assert living.total_cents == -3617 - 8243 + 499
-    assert living.previous_cents == -10001
-    assert living.previous_year_cents == -9999
     assert [(c.name, c.count) for c in living.children] == [("Lebensmittel", 3)]
-    assert report.income_totals.previous == 345678
-    assert report.income_totals.previous_year == 300000
     assert report.transfers == []
 
 
@@ -116,7 +110,6 @@ def test_transfers_are_hidden_by_default_and_can_be_included(session: Session, b
 def test_quarter_report_sums_all_months(session: Session, book: Book) -> None:
     result = category_report(session, quarter_period(2026, 4))
     assert result.income_cents == 345678 * 2 + 899
-    assert result.previous_period == quarter_period(2026, 3)
 
 
 def test_monthly_report(session: Session, book: Book) -> None:

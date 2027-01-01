@@ -111,6 +111,26 @@
         "title": "AccountUpdateIn",
         "type": "object"
       },
+      "AppliedRuleOut": {
+        "properties": {
+          "previous": {
+            "items": {
+              "$ref": "#/components/schemas/PreviousCategoryModel"
+            },
+            "title": "Previous",
+            "type": "array"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/RuleOut"
+          }
+        },
+        "required": [
+          "rule",
+          "previous"
+        ],
+        "title": "AppliedRuleOut",
+        "type": "object"
+      },
       "BackupInfoOut": {
         "properties": {
           "download": {
@@ -504,9 +524,6 @@
             "title": "Expense Cents",
             "type": "integer"
           },
-          "expense_totals": {
-            "$ref": "#/components/schemas/SectionTotalsOut"
-          },
           "expenses": {
             "items": {
               "$ref": "#/components/schemas/ReportRowOut"
@@ -529,20 +546,12 @@
             "title": "Income Cents",
             "type": "integer"
           },
-          "income_totals": {
-            "$ref": "#/components/schemas/SectionTotalsOut"
-          },
           "period": {
             "$ref": "#/components/schemas/PeriodOut"
           },
-          "previous_period": {
-            "$ref": "#/components/schemas/PeriodOut"
-          },
-          "previous_year_period": {
-            "$ref": "#/components/schemas/PeriodOut"
-          },
-          "transfer_totals": {
-            "$ref": "#/components/schemas/SectionTotalsOut"
+          "transfer_cents": {
+            "title": "Transfer Cents",
+            "type": "integer"
           },
           "transfers": {
             "items": {
@@ -554,18 +563,14 @@
         },
         "required": [
           "period",
-          "previous_period",
-          "previous_year_period",
           "include_transfers",
           "income_cents",
           "expense_cents",
+          "transfer_cents",
           "balance_cents",
           "expenses",
           "income",
-          "transfers",
-          "expense_totals",
-          "income_totals",
-          "transfer_totals"
+          "transfers"
         ],
         "title": "CategoryReportOut",
         "type": "object"
@@ -1623,6 +1628,44 @@
         "title": "PossibleDuplicateOut",
         "type": "object"
       },
+      "PreviousCategoryModel": {
+        "description": "Automatic category of a transaction before a new rule took it over.",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          },
+          "transaction_id": {
+            "title": "Transaction Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "transaction_id",
+          "category_id",
+          "rule_id"
+        ],
+        "title": "PreviousCategoryModel",
+        "type": "object"
+      },
       "ReorderIn": {
         "properties": {
           "rule_ids": {
@@ -1683,14 +1726,6 @@
             "title": "Name",
             "type": "string"
           },
-          "previous_cents": {
-            "title": "Previous Cents",
-            "type": "integer"
-          },
-          "previous_year_cents": {
-            "title": "Previous Year Cents",
-            "type": "integer"
-          },
           "share": {
             "title": "Share",
             "type": "number"
@@ -1707,8 +1742,6 @@
           "total_cents",
           "count",
           "share",
-          "previous_cents",
-          "previous_year_cents",
           "direct_cents",
           "children"
         ],
@@ -1731,6 +1764,22 @@
           "safety_copy"
         ],
         "title": "RestoreOut",
+        "type": "object"
+      },
+      "RevertRuleIn": {
+        "properties": {
+          "previous": {
+            "items": {
+              "$ref": "#/components/schemas/PreviousCategoryModel"
+            },
+            "title": "Previous",
+            "type": "array"
+          }
+        },
+        "required": [
+          "previous"
+        ],
+        "title": "RevertRuleIn",
         "type": "object"
       },
       "RowErrorOut": {
@@ -2228,29 +2277,6 @@
           "rows"
         ],
         "title": "RunningCostsOut",
-        "type": "object"
-      },
-      "SectionTotalsOut": {
-        "properties": {
-          "current": {
-            "title": "Current",
-            "type": "integer"
-          },
-          "previous": {
-            "title": "Previous",
-            "type": "integer"
-          },
-          "previous_year": {
-            "title": "Previous Year",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "current",
-          "previous",
-          "previous_year"
-        ],
-        "title": "SectionTotalsOut",
         "type": "object"
       },
       "SourceCategoryOut": {
@@ -3796,7 +3822,7 @@
     },
     "/api/reports/by-category": {
       "get": {
-        "description": "Totals per category with previous period and previous year.",
+        "description": "Totals per category of a period.",
         "operationId": "report_by_category_api_reports_by_category_get",
         "parameters": [
           {
@@ -4327,6 +4353,83 @@
         ]
       }
     },
+    "/api/rules/create-and-apply": {
+      "post": {
+        "description": "Create a rule and apply all rules; the answer contains what is needed to undo it.",
+        "operationId": "create_and_apply_rule_api_rules_create_and_apply_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuleIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppliedRuleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Create And Apply Rule",
+        "tags": [
+          "rules"
+        ]
+      }
+    },
     "/api/rules/reorder": {
       "post": {
         "description": "Set the order of rules (first = highest priority).",
@@ -4713,6 +4816,94 @@
           }
         ],
         "summary": "Update Rule",
+        "tags": [
+          "rules"
+        ]
+      }
+    },
+    "/api/rules/{rule_id}/revert": {
+      "post": {
+        "description": "Undo ``create-and-apply``: delete the rule and restore the former categories.",
+        "operationId": "revert_rule_api_rules__rule_id__revert_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rule_id",
+            "required": true,
+            "schema": {
+              "title": "Rule Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevertRuleIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Revert Rule",
         "tags": [
           "rules"
         ]

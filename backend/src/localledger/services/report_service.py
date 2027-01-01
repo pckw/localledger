@@ -12,8 +12,6 @@ from localledger.domain.periods import (
     Period,
     last_months,
     months_in,
-    previous_period,
-    previous_year,
     whole_months_between,
 )
 from localledger.domain.reports import (
@@ -28,19 +26,17 @@ from localledger.domain.running_costs import RunningCosts, build_running_costs
 @dataclass(frozen=True)
 class CategoryReportResult:
     period: Period
-    previous_period: Period
-    previous_year_period: Period
     include_transfers: bool
     report: CategoryReport
 
     @property
     def income_cents(self) -> int:
-        return self.report.income_totals.current
+        return self.report.income_cents
 
     @property
     def expense_cents(self) -> int:
         """Net expenses of the period (negative)."""
-        return self.report.expense_totals.current
+        return self.report.expense_cents
 
     @property
     def balance_cents(self) -> int:
@@ -73,20 +69,14 @@ def category_report(
     include_transfers: bool = False,
     account_id: int | None = None,
 ) -> CategoryReportResult:
-    """Totals per category with comparison to the previous period and year."""
-    before = previous_period(period)
-    year_before = previous_year(period)
+    """Totals per category."""
     report = build_category_report(
         repo.category_infos(session),
         repo.sums_by_category(session, period, account_id),
-        repo.sums_by_category(session, before, account_id),
-        repo.sums_by_category(session, year_before, account_id),
         include_transfers=include_transfers,
     )
     return CategoryReportResult(
         period=period,
-        previous_period=before,
-        previous_year_period=year_before,
         include_transfers=include_transfers,
         report=report,
     )
