@@ -13,7 +13,6 @@ from localledger.api.schemas.reports import (
     ReportRowOut,
     RunningCostRowOut,
     RunningCostsOut,
-    SectionTotalsOut,
 )
 from localledger.domain.periods import Period
 from localledger.domain.reports import ReportRow
@@ -42,8 +41,6 @@ def _row(row: ReportRow) -> ReportRowOut:
         total_cents=row.total_cents,
         count=row.count,
         share=row.share,
-        previous_cents=row.previous_cents,
-        previous_year_cents=row.previous_year_cents,
         direct_cents=row.direct_cents,
         children=[_row(child) for child in row.children],
     )
@@ -61,25 +58,21 @@ def report_by_category(
     include_transfers: bool = False,
     account_id: int | None = None,
 ) -> CategoryReportOut:
-    """Totals per category with previous period and previous year."""
+    """Totals per category of a period."""
     result = report_service.category_report(
         session, _period(from_, to), include_transfers=include_transfers, account_id=account_id
     )
     report = result.report
     return CategoryReportOut(
         period=_period_out(result.period),
-        previous_period=_period_out(result.previous_period),
-        previous_year_period=_period_out(result.previous_year_period),
         include_transfers=result.include_transfers,
         income_cents=result.income_cents,
         expense_cents=result.expense_cents,
+        transfer_cents=report.transfer_cents,
         balance_cents=result.balance_cents,
         expenses=[_row(r) for r in report.expenses],
         income=[_row(r) for r in report.income],
         transfers=[_row(r) for r in report.transfers],
-        expense_totals=SectionTotalsOut.model_validate(report.expense_totals),
-        income_totals=SectionTotalsOut.model_validate(report.income_totals),
-        transfer_totals=SectionTotalsOut.model_validate(report.transfer_totals),
     )
 
 

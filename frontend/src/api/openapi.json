@@ -504,9 +504,6 @@
             "title": "Expense Cents",
             "type": "integer"
           },
-          "expense_totals": {
-            "$ref": "#/components/schemas/SectionTotalsOut"
-          },
           "expenses": {
             "items": {
               "$ref": "#/components/schemas/ReportRowOut"
@@ -529,20 +526,12 @@
             "title": "Income Cents",
             "type": "integer"
           },
-          "income_totals": {
-            "$ref": "#/components/schemas/SectionTotalsOut"
-          },
           "period": {
             "$ref": "#/components/schemas/PeriodOut"
           },
-          "previous_period": {
-            "$ref": "#/components/schemas/PeriodOut"
-          },
-          "previous_year_period": {
-            "$ref": "#/components/schemas/PeriodOut"
-          },
-          "transfer_totals": {
-            "$ref": "#/components/schemas/SectionTotalsOut"
+          "transfer_cents": {
+            "title": "Transfer Cents",
+            "type": "integer"
           },
           "transfers": {
             "items": {
@@ -554,18 +543,14 @@
         },
         "required": [
           "period",
-          "previous_period",
-          "previous_year_period",
           "include_transfers",
           "income_cents",
           "expense_cents",
+          "transfer_cents",
           "balance_cents",
           "expenses",
           "income",
-          "transfers",
-          "expense_totals",
-          "income_totals",
-          "transfer_totals"
+          "transfers"
         ],
         "title": "CategoryReportOut",
         "type": "object"
@@ -1683,14 +1668,6 @@
             "title": "Name",
             "type": "string"
           },
-          "previous_cents": {
-            "title": "Previous Cents",
-            "type": "integer"
-          },
-          "previous_year_cents": {
-            "title": "Previous Year Cents",
-            "type": "integer"
-          },
           "share": {
             "title": "Share",
             "type": "number"
@@ -1707,8 +1684,6 @@
           "total_cents",
           "count",
           "share",
-          "previous_cents",
-          "previous_year_cents",
           "direct_cents",
           "children"
         ],
@@ -2228,29 +2203,6 @@
           "rows"
         ],
         "title": "RunningCostsOut",
-        "type": "object"
-      },
-      "SectionTotalsOut": {
-        "properties": {
-          "current": {
-            "title": "Current",
-            "type": "integer"
-          },
-          "previous": {
-            "title": "Previous",
-            "type": "integer"
-          },
-          "previous_year": {
-            "title": "Previous Year",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "current",
-          "previous",
-          "previous_year"
-        ],
-        "title": "SectionTotalsOut",
         "type": "object"
       },
       "SourceCategoryOut": {
@@ -3796,7 +3748,7 @@
     },
     "/api/reports/by-category": {
       "get": {
-        "description": "Totals per category with previous period and previous year.",
+        "description": "Totals per category of a period.",
         "operationId": "report_by_category_api_reports_by_category_get",
         "parameters": [
           {

@@ -273,7 +273,7 @@ export interface paths {
         };
         /**
          * Report By Category
-         * @description Totals per category with previous period and previous year.
+         * @description Totals per category of a period.
          */
         get: operations["report_by_category_api_reports_by_category_get"];
         put?: never;
@@ -726,7 +726,6 @@ export interface components {
             balance_cents: number;
             /** Expense Cents */
             expense_cents: number;
-            expense_totals: components["schemas"]["SectionTotalsOut"];
             /** Expenses */
             expenses: components["schemas"]["ReportRowOut"][];
             /** Include Transfers */
@@ -735,11 +734,9 @@ export interface components {
             income: components["schemas"]["ReportRowOut"][];
             /** Income Cents */
             income_cents: number;
-            income_totals: components["schemas"]["SectionTotalsOut"];
             period: components["schemas"]["PeriodOut"];
-            previous_period: components["schemas"]["PeriodOut"];
-            previous_year_period: components["schemas"]["PeriodOut"];
-            transfer_totals: components["schemas"]["SectionTotalsOut"];
+            /** Transfer Cents */
+            transfer_cents: number;
             /** Transfers */
             transfers: components["schemas"]["ReportRowOut"][];
         };
@@ -1110,10 +1107,6 @@ export interface components {
             direct_cents: number;
             /** Name */
             name: string;
-            /** Previous Cents */
-            previous_cents: number;
-            /** Previous Year Cents */
-            previous_year_cents: number;
             /** Share */
             share: number;
             /** Total Cents */
@@ -1289,15 +1282,6 @@ export interface components {
             rows: components["schemas"]["RunningCostRowOut"][];
             /** Yearly Cents */
             yearly_cents: number;
-        };
-        /** SectionTotalsOut */
-        SectionTotalsOut: {
-            /** Current */
-            current: number;
-            /** Previous */
-            previous: number;
-            /** Previous Year */
-            previous_year: number;
         };
         /** SourceCategoryOut */
         SourceCategoryOut: {

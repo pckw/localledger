@@ -1,8 +1,7 @@
 import { Fragment, useState } from 'react'
-import type { Schemas } from '../../api/types'
 import { formatCents, formatCount } from '../../components/format'
 import type { ReportRow } from './api'
-import { describeChange, formatShare } from './change'
+import { formatShare } from './share'
 
 export type Section = 'expense' | 'income' | 'transfer'
 
@@ -10,9 +9,7 @@ interface CategorySectionProps {
   title: string
   section: Section
   rows: readonly ReportRow[]
-  totals: Schemas['SectionTotalsOut']
-  /** Whether to compare with the previous period in addition to the previous year. */
-  showPrevious: boolean
+  totalCents: number
   onDrillDown: (row: ReportRow, section: Section) => void
 }
 
@@ -22,32 +19,11 @@ const DEFAULT_COLORS: Record<Section, string> = {
   transfer: 'var(--muted)',
 }
 
-function ChangeCell({
-  current,
-  previous,
-  section,
-}: {
-  current: number
-  previous: number
-  section: Section
-}) {
-  const change = describeChange(current, previous)
-  // More spending is bad, more income is good; transfers are neutral.
-  const tone =
-    change.trend === null || section === 'transfer'
-      ? ''
-      : (change.trend === 'up') === (section === 'income')
-        ? 'change--good'
-        : 'change--bad'
-  return <td className={`number change ${tone}`}>{change.text}</td>
-}
-
 function Row({
   row,
   level,
   maxAbs,
   section,
-  showPrevious,
   expanded,
   onToggle,
   onDrillDown,
@@ -56,7 +32,6 @@ function Row({
   level: 0 | 1
   maxAbs: number
   section: Section
-  showPrevious: boolean
   expanded: boolean
   onToggle: (() => void) | null
   onDrillDown: (row: ReportRow, section: Section) => void
@@ -103,41 +78,26 @@ function Row({
       <td className="number">{formatCents(row.total_cents)}</td>
       <td className="number">{formatCount(row.count)}</td>
       <td className="number">{formatShare(row.share)}</td>
-      {showPrevious && (
-        <ChangeCell current={row.total_cents} previous={row.previous_cents} section={section} />
-      )}
-      <ChangeCell current={row.total_cents} previous={row.previous_year_cents} section={section} />
     </tr>
   )
-}
-
-/** Without the previous period, rows that only have data there would be all zeros. */
-function withData(rows: readonly ReportRow[], showPrevious: boolean): readonly ReportRow[] {
-  return showPrevious
-    ? rows
-    : rows
-        .filter((row) => row.count > 0 || row.previous_year_cents !== 0)
-        .map((row) => ({ ...row, children: [...withData(row.children, false)] }))
 }
 
 /** Bars and table of one section (expenses, income or transfers), main categories expandable. */
 export function CategorySection({
   title,
   section,
-  rows: allRows,
-  totals,
-  showPrevious,
+  rows,
+  totalCents,
   onDrillDown,
 }: CategorySectionProps) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set())
-  const rows = withData(allRows, showPrevious)
   const maxAbs = Math.max(0, ...rows.map((r) => Math.abs(r.total_cents)))
   const key = (row: ReportRow) => String(row.category_id ?? `none-${row.name}`)
 
   return (
     <section className="panel" aria-label={title}>
       <h2>
-        {title} <span className="section-total">{formatCents(totals.current)}</span>
+        {title} <span className="section-total">{formatCents(totalCents)}</span>
       </h2>
       {rows.length === 0 ? (
         <p>Keine Umsätze in diesem Zeitraum.</p>
@@ -158,14 +118,6 @@ export function CategorySection({
               <th scope="col" className="number">
                 Anteil
               </th>
-              {showPrevious && (
-                <th scope="col" className="number">
-                  Vorzeitraum
-                </th>
-              )}
-              <th scope="col" className="number">
-                Vorjahr
-              </th>
             </tr>
           </thead>
           <tbody>
@@ -178,7 +130,6 @@ export function CategorySection({
                     level={0}
                     maxAbs={maxAbs}
                     section={section}
-                    showPrevious={showPrevious}
                     expanded={isOpen}
                     onToggle={
                       row.children.length === 0
@@ -203,7 +154,6 @@ export function CategorySection({
                         level={1}
                         maxAbs={maxAbs}
                         section={section}
-                        showPrevious={showPrevious}
                         expanded={false}
                         onToggle={null}
                         onDrillDown={onDrillDown}
@@ -217,17 +167,9 @@ export function CategorySection({
             <tr>
               <th scope="row">Summe</th>
               <td />
-              <td className="number">{formatCents(totals.current)}</td>
+              <td className="number">{formatCents(totalCents)}</td>
               <td />
               <td />
-              {showPrevious && (
-                <ChangeCell current={totals.current} previous={totals.previous} section={section} />
-              )}
-              <ChangeCell
-                current={totals.current}
-                previous={totals.previous_year}
-                section={section}
-              />
             </tr>
           </tfoot>
         </table>

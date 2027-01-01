@@ -636,24 +636,6 @@ button.badge--removable:hover {
   font-weight: 600;
 }
 
-.change {
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.change--good {
-  color: var(--income);
-}
-
-.change--bad {
-  color: var(--expense);
-}
-
-.figures dd.note {
-  font-size: 0.8rem;
-  font-weight: 400;
-}
-
 .tabs {
   margin-bottom: 1rem;
 }

@@ -83,33 +83,6 @@ def _whole_months(period: Period) -> int | None:
     return (period.end.year - period.start.year) * 12 + period.end.month - period.start.month + 1
 
 
-def shift_period(period: Period, steps: int) -> Period:
-    """Move by whole lengths: months stay months (Feb after Jan), else by days.
-
-    ``steps=-1`` is the previous period, ``steps=1`` the next one.
-    """
-    months = _whole_months(period)
-    if months is not None:
-        start = _add_months(period.start, steps * months)
-        end = _add_months(start, months - 1, clamp_to_month_end=True)
-        return Period(start, end)
-    offset = timedelta(days=steps * period.days)
-    return Period(period.start + offset, period.end + offset)
-
-
-def previous_period(period: Period) -> Period:
-    return shift_period(period, -1)
-
-
-def previous_year(period: Period) -> Period:
-    """Same period one year earlier (29 Feb becomes 28 Feb)."""
-    if _whole_months(period) is not None:
-        start = _add_months(period.start, -12)
-        end = _add_months(period.end, -12, clamp_to_month_end=True)
-        return Period(start, end)
-    return Period(_add_months(period.start, -12), _add_months(period.end, -12))
-
-
 def whole_months_between(first: date, last: date) -> Period | None:
     """The calendar months strictly between the months of two days, if any."""
     start = _add_months(first.replace(day=1), 1)

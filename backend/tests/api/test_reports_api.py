@@ -10,16 +10,10 @@ def test_report_by_category(client: TestClient, categorized: int) -> None:
     assert report["income_cents"] == 345678 + 899
     assert report["expense_cents"] == -125000 - 3617 - 700
     assert report["balance_cents"] == 345678 + 899 - 125000 - 3617 - 700
-    assert report["previous_period"] == {"start": "2026-11-01", "end": "2026-11-30"}
-    # "Gesundheit" only has a value in the previous period (November).
-    assert [r["name"] for r in report["expenses"]] == [
-        "Wohnen",
-        "Lebenshaltung",
-        "Freizeit",
-        "Gesundheit",
-    ]
+    assert report["transfer_cents"] == 0
+    # "Gesundheit" only has transactions in November.
+    assert [r["name"] for r in report["expenses"]] == ["Wohnen", "Lebenshaltung", "Freizeit"]
     assert report["expenses"][1]["children"][0]["name"] == "Lebensmittel"
-    assert report["expense_totals"]["previous"] == -2500
 
 
 def test_report_monthly(client: TestClient, categorized: int) -> None:

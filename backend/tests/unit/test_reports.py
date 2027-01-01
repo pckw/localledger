@@ -25,7 +25,7 @@ def s(category_id: int | None, total: int, count: int = 1) -> AmountSum:
     return AmountSum(category_id, total, count)
 
 
-CURRENT = [
+SUMS = [
     s(2, -12345, 3),
     s(2, 500),  # refund at the supermarket, reduces expenses
     s(3, -1999),
@@ -40,17 +40,17 @@ CURRENT = [
 
 
 def test_section_totals_are_cent_exact() -> None:
-    report = build_category_report(CATEGORIES, CURRENT, [], [])
+    report = build_category_report(CATEGORIES, SUMS)
 
-    assert report.expense_totals.current == -12345 + 500 - 1999 - 1000 - 125000 - 700
-    assert report.income_totals.current == 345678 + 2000 + 1500
+    assert report.expense_cents == -12345 + 500 - 1999 - 1000 - 125000 - 700
+    assert report.income_cents == 345678 + 2000 + 1500
     assert report.balance_cents == 345678 + 2000 + 1500 - 12345 + 500 - 1999 - 1000 - 125000 - 700
     assert report.transfers == []
-    assert report.transfer_totals.current == 0
+    assert report.transfer_cents == 0
 
 
 def test_main_categories_aggregate_children_and_direct_bookings() -> None:
-    report = build_category_report(CATEGORIES, CURRENT, [], [])
+    report = build_category_report(CATEGORIES, SUMS)
     names = [row.name for row in report.expenses]
     assert names == ["Wohnen", "Lebenshaltung", UNCATEGORIZED_NAME]  # biggest first
 
@@ -65,7 +65,7 @@ def test_main_categories_aggregate_children_and_direct_bookings() -> None:
 
 
 def test_uncategorized_is_split_by_sign() -> None:
-    report = build_category_report(CATEGORIES, CURRENT, [], [])
+    report = build_category_report(CATEGORIES, SUMS)
     expense_uncat = next(r for r in report.expenses if r.category_id is None)
     income_uncat = next(r for r in report.income if r.category_id is None)
     assert (expense_uncat.total_cents, expense_uncat.count) == (-700, 2)
@@ -73,7 +73,7 @@ def test_uncategorized_is_split_by_sign() -> None:
 
 
 def test_subcategory_with_other_kind_is_shown_in_its_section() -> None:
-    report = build_category_report(CATEGORIES, CURRENT, [], [])
+    report = build_category_report(CATEGORIES, SUMS)
     income_names = [row.name for row in report.income]
     assert income_names == ["Einnahmen", "Erstattungen", UNCATEGORIZED_NAME]
     housing = next(r for r in report.expenses if r.name == "Wohnen")
@@ -81,43 +81,30 @@ def test_subcategory_with_other_kind_is_shown_in_its_section() -> None:
 
 
 def test_shares_relate_to_section_total() -> None:
-    report = build_category_report(CATEGORIES, CURRENT, [], [])
-    total = abs(report.expense_totals.current)
+    report = build_category_report(CATEGORIES, SUMS)
+    total = abs(report.expense_cents)
     housing = report.expenses[0]
     assert housing.share == round(125000 / total, 4)
     assert round(sum(row.share for row in report.expenses), 2) == 1.0
 
 
 def test_transfers_can_be_included() -> None:
-    report = build_category_report(CATEGORIES, CURRENT, [], [], include_transfers=True)
+    report = build_category_report(CATEGORIES, SUMS, include_transfers=True)
     assert [(r.name, r.total_cents) for r in report.transfers] == [("Umbuchungen", -50000)]
-    assert report.transfer_totals.current == -50000
-    hidden = build_category_report(CATEGORIES, CURRENT, [], [])
+    assert report.transfer_cents == -50000
+    hidden = build_category_report(CATEGORIES, SUMS)
     assert report.balance_cents == hidden.balance_cents - 50000
 
 
-def test_comparison_values() -> None:
-    previous = [s(2, -10000), s(5, -125000)]
-    previous_year = [s(2, -9000), s(3, -300)]
-    report = build_category_report(CATEGORIES, CURRENT, previous, previous_year)
-
-    living = next(r for r in report.expenses if r.name == "Lebenshaltung")
-    assert (living.previous_cents, living.previous_year_cents) == (-10000, -9300)
-    food = living.children[0]
-    assert (food.previous_cents, food.previous_year_cents) == (-10000, -9000)
-    assert report.expense_totals.previous == -135000
-    assert report.expense_totals.previous_year == -9300
-
-
-def test_category_only_in_previous_period_is_still_listed() -> None:
-    report = build_category_report(CATEGORIES, [s(5, -1000)], [s(3, -200)], [])
-    living = next(r for r in report.expenses if r.name == "Lebenshaltung")
-    assert (living.total_cents, living.count, living.previous_cents) == (0, 0, -200)
+def test_only_categories_with_transactions_are_listed() -> None:
+    report = build_category_report(CATEGORIES, [s(3, -200), s(3, 200)])
+    living = report.expenses[0]
+    assert (len(report.expenses), living.name, living.total_cents) == (1, "Lebenshaltung", 0)
     assert [c.name for c in living.children] == ["Drogerie"]
 
 
 def test_empty_report() -> None:
-    report = build_category_report(CATEGORIES, [], [], [])
+    report = build_category_report(CATEGORIES, [])
     assert (report.expenses, report.income, report.balance_cents) == ([], [], 0)
 
 
