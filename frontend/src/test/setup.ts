@@ -6,3 +6,6 @@ afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
 })
+
+// Not implemented in jsdom.
+window.scrollTo = () => undefined

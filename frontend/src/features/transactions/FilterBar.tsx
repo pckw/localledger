@@ -7,11 +7,12 @@ interface FilterBarProps {
   filter: TransactionFilter
   categories: readonly Category[]
   onChange: (filter: TransactionFilter) => void
+  onReset: () => void
 }
 
 const SEARCH_DELAY_MS = 300
 
-export function FilterBar({ filter, categories, onChange }: FilterBarProps) {
+export function FilterBar({ filter, categories, onChange, onReset }: FilterBarProps) {
   const [text, setText] = useState(filter.q ?? '')
 
   // Search while typing, but not on every key stroke.
@@ -27,6 +28,7 @@ export function FilterBar({ filter, categories, onChange }: FilterBarProps) {
     }
   }, [text, filter, onChange])
 
+  const active = text !== '' || Object.values(filter).some((v) => v !== undefined && v !== '')
   const category = filter.category === undefined ? '' : String(filter.category)
 
   return (
@@ -96,6 +98,9 @@ export function FilterBar({ filter, categories, onChange }: FilterBarProps) {
           <option value="income">Nur Einnahmen</option>
         </select>
       </label>
+      <button type="button" disabled={!active} onClick={onReset}>
+        Filter zurücksetzen
+      </button>
     </div>
   )
 }

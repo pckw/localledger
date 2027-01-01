@@ -17,6 +17,8 @@ import { TransactionTable } from './TransactionTable'
 interface TransactionsPageProps {
   initialFilter?: TransactionFilter
   initialMode?: TransactionMode
+  /** Set when the list was opened from the report. */
+  onBackToReport?: () => void
 }
 
 function TransactionList({
@@ -68,8 +70,14 @@ function GroupList({
   return <CounterpartyGroups groups={groups.data} onShow={onShow} onCreateRule={onCreateRule} />
 }
 
-export function TransactionsPage({ initialFilter = {}, initialMode = 'list' }: TransactionsPageProps) {
-  const [filter, setFilter] = useState<TransactionFilter>(initialFilter)
+export function TransactionsPage({
+  initialFilter = {},
+  initialMode = 'list',
+  onBackToReport,
+}: TransactionsPageProps) {
+  const [chosenFilter, setFilter] = useState<TransactionFilter>(initialFilter)
+  // A reset also has to clear the search text being typed in the filter bar.
+  const [resets, setResets] = useState(0)
   const [mode, setMode] = useState<TransactionMode>(initialMode)
   const [ruleDraft, setRuleDraft] = useState<RuleDraftInput | null>(null)
   const [ruleError, setRuleError] = useState<string | null>(null)
@@ -105,15 +113,36 @@ export function TransactionsPage({ initialFilter = {}, initialMode = 'list' }: T
     return <p role="alert">{categories.error.message}</p>
   }
 
+  // The filter outlives visits to other views, where its category may have been deleted.
+  const filter =
+    typeof chosenFilter.category === 'number' &&
+    !categories.data.some((category) => category.id === chosenFilter.category)
+      ? { ...chosenFilter, category: undefined }
+      : chosenFilter
+
   // Lists restart (page 1, no selection) whenever the filter changes.
   const listKey = JSON.stringify(filter)
 
   return (
     <div className="page page--wide">
+      {onBackToReport !== undefined && (
+        <button type="button" className="link" onClick={onBackToReport}>
+          ‹ Zurück zur Auswertung
+        </button>
+      )}
       <h1>Umsätze</h1>
 
       <div className="toolbar">
-        <FilterBar filter={filter} categories={categories.data} onChange={changeFilter} />
+        <FilterBar
+          key={resets}
+          filter={filter}
+          categories={categories.data}
+          onChange={changeFilter}
+          onReset={() => {
+            setFilter({})
+            setResets(resets + 1)
+          }}
+        />
         <div className="segmented" role="group" aria-label="Darstellung">
           <button
             type="button"

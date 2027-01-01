@@ -367,6 +367,10 @@ button.link {
   gap: 0.75rem;
 }
 
+.filter-bar > button {
+  align-self: flex-end;
+}
+
 .filter-bar label,
 .form-row {
   display: flex;

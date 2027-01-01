@@ -31,7 +31,9 @@ const VIEWS: [boolean, string][] = [
 ]
 
 function Report({ initialPeriod }: { initialPeriod: ReportPeriod }) {
-  const [period, setPeriod] = useState(initialPeriod)
+  // Until the user picks a period, the report follows the newest transaction.
+  const [chosen, setPeriod] = useState<ReportPeriod | null>(null)
+  const period = chosen ?? initialPeriod
   const [includeTransfers, setIncludeTransfers] = useState(false)
   const [cumulative, setCumulative] = useState(false)
   const range = cumulative ? yearToDate(period) : period

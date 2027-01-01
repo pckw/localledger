@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { mockApi } from '../test/fetchMock'
 import { renderWithClient } from '../test/render'
@@ -97,6 +97,52 @@ describe('App', () => {
 
     expect(screen.getByLabelText<HTMLInputElement>(name).value).toBe('Restaurant')
     expect(calls.filter((c) => c.key.startsWith('POST'))).toHaveLength(1)
+  })
+
+  it('behält Zeitraum und Filter beim Wechsel der Ansicht', async () => {
+    const category = { id: 1, name: 'Wohnen', parent_id: null, kind: 'expense', archived: false }
+    const row = { category_id: 1, name: 'Wohnen', total_cents: -100, count: 1, share: 1, children: [] }
+    const report = (start: string, end: string) => ({
+      period: { start, end },
+      include_transfers: false,
+      income_cents: 0,
+      expense_cents: -100,
+      transfer_cents: 0,
+      balance_cents: -100,
+      expenses: [row],
+      income: [],
+      transfers: [],
+    })
+    mockApi({
+      'GET /api/accounts': () => [account],
+      'GET /api/transactions?limit=1': () => ({ items: [{ booking_date: '2026-12-17' }], total: 1 }),
+      'GET /api/reports/by-category?from=2026-12-01&to=2026-12-31&include_transfers=false': () =>
+        report('2026-12-01', '2026-12-31'),
+      'GET /api/reports/by-category?from=2026-01-01&to=2026-12-31&include_transfers=false': () =>
+        report('2026-01-01', '2026-12-31'),
+      'GET /api/categories': () => [category],
+      'GET /api/rules': () => [],
+    })
+    const open = (name: string) => {
+      fireEvent.click(screen.getByRole('button', { name }))
+    }
+
+    renderApp()
+    fireEvent.click(await screen.findByRole('button', { name: 'Jahr' }))
+    const expenses = await screen.findByRole('region', { name: 'Ausgaben' })
+    fireEvent.click(within(expenses).getByRole('button', { name: 'Wohnen' }))
+
+    // The list keeps the filter of the drill-down ...
+    expect((await screen.findByLabelText<HTMLInputElement>('Von')).value).toBe('2026-01-01')
+    open('Kategorien & Regeln')
+    open('Umsätze')
+    expect(screen.getByLabelText<HTMLInputElement>('Von').value).toBe('2026-01-01')
+
+    // ... until it is reset, and the report keeps its period.
+    open('Filter zurücksetzen')
+    expect(screen.getByLabelText<HTMLInputElement>('Von').value).toBe('')
+    open('‹ Zurück zur Auswertung')
+    expect(screen.getByRole('button', { name: 'Jahr' }).getAttribute('aria-pressed')).toBe('true')
   })
 
   it('meldet fehlende Verbindung zum Backend', async () => {
